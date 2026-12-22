@@ -1,10 +1,17 @@
-// the plain entry has no exports when webpack loads it through require()
-import { connect } from 'mqtt/dist/mqtt.esm';
-import type { MqttClient } from 'mqtt';
+import { openMqtt } from './mqttRelay';
+import { openNostr } from './nostrRelay';
 
-// Two public relays carry only encrypted control messages, never video. Using both at once
-// means the party keeps working when one of them is down.
-const RELAYS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+// Public relays carry only encrypted control messages, never video. All are used at once, so the
+// party works as long as both sides reach one of them. The first three run on port 443, because
+// some networks block everything else.
+const RELAYS = [
+    'nostr+wss://relay.damus.io',
+    'nostr+wss://nos.lol',
+    'nostr+wss://relay.primal.net',
+    'wss://broker.connectmq.com:8084/mqtt',
+    'wss://broker.emqx.io:8084/mqtt',
+    'wss://broker.hivemq.com:8884/mqtt',
+];
 const RELAYS_KEY = 'watch-party-relays';
 const ALPHABET = 'ABCDEFGHJKMNPQRSTVWXYZ23456789';
 const CODE_LENGTH = 12;
@@ -28,7 +35,7 @@ export const formatCode = (code: string): string => (code.match(/.{4}/g) ?? []).
 const getRelays = (): string[] => {
     try {
         const custom = JSON.parse(localStorage.getItem(RELAYS_KEY) ?? 'null');
-        if (Array.isArray(custom) && custom.length && custom.every((url) => /^wss?:\/\//.test(url))) return custom;
+        if (Array.isArray(custom) && custom.length && custom.every((url) => /^(nostr\+)?wss?:\/\//.test(url))) return custom;
     } catch { /* use the defaults */ }
     return RELAYS;
 };
@@ -43,45 +50,45 @@ const deriveSecrets = async (code: string) => {
     return { topic: `wp1/${topic}`, key };
 };
 
+export type Relay = { connected: () => boolean, send: (payload: Uint8Array) => void, close: () => void };
 export type Channel = { send: (message: object) => Promise<void>, close: () => void };
 
 export const openChannel = async (code: string, onMessage: (message: unknown) => void, onStatus: (connected: boolean) => void): Promise<Channel> => {
     const { topic, key } = await deriveSecrets(code);
     const seen = new Set<string>();
-    const report = () => onStatus(clients.some((client) => client.connected));
+    const relays: Relay[] = [];
+    const report = () => onStatus(relays.some((relay) => relay.connected()));
 
-    const clients: MqttClient[] = getRelays().map((url) => {
-        const client = connect(url, { reconnectPeriod: 3000, connectTimeout: 10000, keepalive: 30, clean: true, queueQoSZero: false });
-        client.on('connect', () => client.subscribe(topic, () => report()));
-        client.on('close', report);
-        client.on('error', (error) => console.warn('WatchParty', url, error.message));
-        client.on('message', async (_topic, payload) => {
-            let message;
-            try {
-                if (payload.length > 20000 || payload.length < 29) return;
-                const data = new Uint8Array(payload);
-                const iv = data.slice(0, 12);
-                const id = iv.join();
-                if (seen.has(id)) return;
-                seen.add(id);
-                if (seen.size > 500) seen.delete(seen.values().next().value as string);
-                const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data.slice(12));
-                message = JSON.parse(new TextDecoder().decode(plain));
-            } catch {
-                return; // not from this party
-            }
-            onMessage(message);
-        });
-        return client;
+    const receive = async (data: Uint8Array) => {
+        if (data.length > 20000 || data.length < 29) return;
+        const iv = data.slice(0, 12);
+        const id = iv.join();
+        if (seen.has(id)) return;
+        seen.add(id);
+        if (seen.size > 500) seen.delete(seen.values().next().value as string);
+        let message;
+        try {
+            const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data.slice(12));
+            message = JSON.parse(new TextDecoder().decode(plain));
+        } catch {
+            return; // not from this party
+        }
+        onMessage(message);
+    };
+
+    getRelays().forEach((url) => {
+        relays.push(url.startsWith('nostr+') ? openNostr(url.slice(6), topic, receive, report) : openMqtt(url, topic, receive, report));
     });
 
     return {
         send: async (message) => {
             const iv = crypto.getRandomValues(new Uint8Array(12));
-            const body = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(message)));
-            const payload = Buffer.concat([Buffer.from(iv), Buffer.from(body)]);
-            clients.forEach((client) => client.connected && client.publish(topic, payload));
+            const body = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(message))));
+            const payload = new Uint8Array(iv.length + body.length);
+            payload.set(iv);
+            payload.set(body, iv.length);
+            relays.forEach((relay) => relay.connected() && relay.send(payload));
         },
-        close: () => clients.forEach((client) => client.end()),
+        close: () => relays.forEach((relay) => relay.close()),
     };
 };

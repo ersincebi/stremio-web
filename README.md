@@ -4,8 +4,8 @@
 
 ## Kurulum
 
-1. **[Ikili-0.2.1.dmg dosyasını indir](https://github.com/ersincebi/stremio-web/raw/dmg/Ikili-0.2.1.dmg)** (Apple çip, macOS 13+).
-2. Ikili'yi Applications'a sürükle ve aç.
+1. **[Ikili'yi indir](https://github.com/ersincebi/stremio-web/raw/dmg/Ikili-0.2.3.tar.xz)** (Apple çip, macOS 13+).
+2. İnen dosyaya çift tıkla, çıkan Ikili'yi Uygulamalar klasörüne sürükle ve aç.
 3. Mac engelleyince: Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç. Bir kere yeter; uygulamanın Apple sertifikası yok.
 
 ## Birlikte izleme

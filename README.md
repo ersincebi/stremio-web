@@ -4,7 +4,7 @@
 
 ## Kurulum
 
-1. [Releases](../../releases/latest) sayfasından DMG'yi indir (Apple çip, macOS 13+).
+1. **[Ikili-0.2.1.dmg dosyasını indir](https://github.com/ersincebi/stremio-web/raw/dmg/Ikili-0.2.1.dmg)** (Apple çip, macOS 13+).
 2. Ikili'yi Applications'a sürükle ve aç.
 3. Mac engelleyince: Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç. Bir kere yeter; uygulamanın Apple sertifikası yok.
 

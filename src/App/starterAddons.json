@@ -1,0 +1,1385 @@
+[
+ {
+  "manifest": {
+   "id": "org.imdbcatalogs",
+   "version": "0.0.5",
+   "logo": "https://londonfeministfilmfestival.files.wordpress.com/2017/05/imdb-logo.png",
+   "name": "IMDB Catalogs",
+   "description": "IMDB Movie and Series lists. Supports optional settings to use Rating Posters from RPDB.",
+   "resources": [
+    "catalog"
+   ],
+   "types": [
+    "movie",
+    "series"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [
+    {
+     "id": "imdb-movie-catalog",
+     "name": "IMDB",
+     "type": "movie",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Anime",
+        "Anti Hero",
+        "Based on Book",
+        "Based on Comic",
+        "Based on Novel",
+        "Black Comedy",
+        "Business",
+        "Chick Flick",
+        "Conspiracy",
+        "Corruption",
+        "Criminal Mastermind",
+        "Cult",
+        "Cult Film",
+        "Espionage",
+        "Fairy Tale",
+        "Femme Fatale",
+        "Futuristic",
+        "Heist",
+        "High School",
+        "Knight",
+        "Kung Fu",
+        "Medieval Times",
+        "Murder",
+        "Ninja",
+        "One Man Army",
+        "Organised Crime",
+        "Parody",
+        "Police Detective",
+        "Psychopath",
+        "Road Movie",
+        "Robot",
+        "Spirituality",
+        "Superhero",
+        "Time Travel",
+        "Vampire",
+        "Zombie"
+       ]
+      }
+     ],
+     "genres": [
+      "Anime",
+      "Anti Hero",
+      "Based on Book",
+      "Based on Comic",
+      "Based on Novel",
+      "Black Comedy",
+      "Business",
+      "Chick Flick",
+      "Conspiracy",
+      "Corruption",
+      "Criminal Mastermind",
+      "Cult",
+      "Cult Film",
+      "Espionage",
+      "Fairy Tale",
+      "Femme Fatale",
+      "Futuristic",
+      "Heist",
+      "High School",
+      "Knight",
+      "Kung Fu",
+      "Medieval Times",
+      "Murder",
+      "Ninja",
+      "One Man Army",
+      "Organised Crime",
+      "Parody",
+      "Police Detective",
+      "Psychopath",
+      "Road Movie",
+      "Robot",
+      "Spirituality",
+      "Superhero",
+      "Time Travel",
+      "Vampire",
+      "Zombie"
+     ]
+    },
+    {
+     "id": "imdb-series-catalog",
+     "name": "IMDB",
+     "type": "series",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Anime",
+        "Anti Hero",
+        "Based on Book",
+        "Based on Comic",
+        "Based on Novel",
+        "Black Comedy",
+        "Business",
+        "Chick Flick",
+        "Conspiracy",
+        "Corruption",
+        "Criminal Mastermind",
+        "Cult",
+        "Cult Film",
+        "Espionage",
+        "Fairy Tale",
+        "Femme Fatale",
+        "Futuristic",
+        "Heist",
+        "High School",
+        "Knight",
+        "Kung Fu",
+        "Medieval Times",
+        "Murder",
+        "Ninja",
+        "One Man Army",
+        "Organised Crime",
+        "Parody",
+        "Police Detective",
+        "Psychopath",
+        "Road Movie",
+        "Robot",
+        "Spirituality",
+        "Superhero",
+        "Time Travel",
+        "Vampire",
+        "Zombie"
+       ]
+      }
+     ],
+     "genres": [
+      "Anime",
+      "Anti Hero",
+      "Based on Book",
+      "Based on Comic",
+      "Based on Novel",
+      "Black Comedy",
+      "Business",
+      "Chick Flick",
+      "Conspiracy",
+      "Corruption",
+      "Criminal Mastermind",
+      "Cult",
+      "Cult Film",
+      "Espionage",
+      "Fairy Tale",
+      "Femme Fatale",
+      "Futuristic",
+      "Heist",
+      "High School",
+      "Knight",
+      "Kung Fu",
+      "Medieval Times",
+      "Murder",
+      "Ninja",
+      "One Man Army",
+      "Organised Crime",
+      "Parody",
+      "Police Detective",
+      "Psychopath",
+      "Road Movie",
+      "Robot",
+      "Spirituality",
+      "Superhero",
+      "Time Travel",
+      "Vampire",
+      "Zombie"
+     ]
+    }
+   ],
+   "behaviorHints": {
+    "configurable": true
+   }
+  },
+  "transportUrl": "https://1fe84bc728af-imdb-catalogs.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "pw.ers.rottentomatoes",
+   "version": "1.0.7",
+   "name": "Rotten Tomatoes",
+   "description": "Certified Fresh Movies to Stream at Home and Best TV Shows.",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/4/45/Rotten_Tomatoes_alternative_logo.svg",
+   "background": "https://www.rottentomatoes.com/assets/pizza-pie/head-assets/images/RT_TwitterCard_2018.jpg",
+   "config": [
+    {
+     "key": "rpdb_key",
+     "type": "text",
+     "title": "RPDB API Key"
+    }
+   ],
+   "behaviorHints": {
+    "configurable": true
+   },
+   "catalogs": [
+    {
+     "name": "RT: Certified Fresh",
+     "type": "movie",
+     "id": "rtfresh_movie",
+     "extra": [
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Anime",
+        "Biography",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Fantasy",
+        "LGBTQ+",
+        "History",
+        "Horror",
+        "Kids & Family",
+        "Mystery & Thriller",
+        "Romance",
+        "Sci-Fi",
+        "War",
+        "Western"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RT: Fresh TV Shows",
+     "type": "series",
+     "id": "rtfresh_series",
+     "extra": [
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Anime",
+        "Biography",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Fantasy",
+        "LGBTQ+",
+        "History",
+        "Horror",
+        "Kids & Family",
+        "Mystery & Thriller",
+        "Romance",
+        "Sci-Fi",
+        "War",
+        "Western"
+       ]
+      }
+     ]
+    }
+   ],
+   "resources": [
+    "catalog"
+   ],
+   "types": [
+    "movie",
+    "series"
+   ],
+   "idPrefixes": [
+    "tt"
+   ]
+  },
+  "transportUrl": "https://7a82163c306e-rottentomatoes.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "pw.ers.netflix-catalog",
+   "logo": "https://play-lh.googleusercontent.com/TBRwjS_qfJCSj1m7zZB93FnpJM5fSpMA_wUlFDLxWAb45T9RmwBvQd5cWR5viJJOhkI",
+   "version": "1.1.1",
+   "name": "Streaming Catalogs",
+   "description": "Trending movies and series on Netflix, HBO Max, Disney+, Apple TV+ and more. Configure to choose your favourite services.",
+   "catalogs": [
+    {
+     "id": "nfx",
+     "type": "movie",
+     "name": "Netflix"
+    },
+    {
+     "id": "nfx",
+     "type": "series",
+     "name": "Netflix"
+    },
+    {
+     "id": "hbm",
+     "type": "movie",
+     "name": "HBO Max"
+    },
+    {
+     "id": "hbm",
+     "type": "series",
+     "name": "HBO Max"
+    },
+    {
+     "id": "dnp",
+     "type": "movie",
+     "name": "Disney+"
+    },
+    {
+     "id": "dnp",
+     "type": "series",
+     "name": "Disney+"
+    },
+    {
+     "id": "amp",
+     "type": "movie",
+     "name": "Prime  Video"
+    },
+    {
+     "id": "amp",
+     "type": "series",
+     "name": "Prime Video"
+    },
+    {
+     "id": "atp",
+     "type": "movie",
+     "name": "Apple TV+"
+    },
+    {
+     "id": "atp",
+     "type": "series",
+     "name": "Apple TV+"
+    }
+   ],
+   "resources": [
+    "catalog"
+   ],
+   "types": [
+    "movie",
+    "series"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "behaviorHints": {
+    "configurable": true
+   }
+  },
+  "transportUrl": "https://7a82163c306e-stremio-netflix-catalog-addon.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "tmdb-addon",
+   "version": "3.1.7",
+   "favicon": "https://94c8cb9f702d-tmdb-addon.baby-beamup.club/favicon.png",
+   "logo": "https://94c8cb9f702d-tmdb-addon.baby-beamup.club/logo.png",
+   "background": "https://94c8cb9f702d-tmdb-addon.baby-beamup.club/background.png",
+   "name": "The Movie Database Addon",
+   "description": "Stremio addon that provides rich metadata for movies and TV shows from TMDB, featuring customizable catalogs, multi-language support, favorites lists, watchlist, ratings, and IMDb integration. Current settings: Language: en-US | TMDB Account: Not Connected | Trakt Integration: Not Connected | MDBList Integration: Not Connected | IMDb Integration: Disabled | RPDB Integration: Disabled | Top Posters Integration: Disabled | Search: Enabled | Active Catalogs: 12",
+   "resources": [
+    "catalog",
+    "meta"
+   ],
+   "types": [
+    "movie",
+    "series"
+   ],
+   "idPrefixes": [
+    "tmdb:"
+   ],
+   "stremioAddonsConfig": {
+    "issuer": "https://stremio-addons.net",
+    "signature": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..DTiTHmYyIbuTMPJB35cqsw.S2C6xuCL9OoHJbtX97v-2w3IM4iFqr2Qy4xRRlvyzIY2fZAcwmm6JUMdsc2LSTigIPQeGPomaqX53ECt23cJKuH-IKs4hHLH4sLYRZNL_VC0YefQNrWjMRZ75Yz-bVx3.DJZBtIb1bOCq6Z62AMUGvw"
+   },
+   "behaviorHints": {
+    "configurable": true,
+    "configurationRequired": false
+   },
+   "catalogs": [
+    {
+     "id": "tmdb.top",
+     "type": "movie",
+     "name": "Popular",
+     "pageSize": 20,
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Family",
+        "Fantasy",
+        "History",
+        "Horror",
+        "Music",
+        "Mystery",
+        "Romance",
+        "Science Fiction",
+        "TV Movie",
+        "Thriller",
+        "War",
+        "Western"
+       ],
+       "isRequired": false
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "tmdb.top",
+     "type": "series",
+     "name": "Popular",
+     "pageSize": 20,
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action & Adventure",
+        "Animation",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Family",
+        "Kids",
+        "Mystery",
+        "News",
+        "Reality",
+        "Sci-Fi & Fantasy",
+        "Soap",
+        "Talk",
+        "War & Politics",
+        "Western"
+       ],
+       "isRequired": false
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "tmdb.year",
+     "type": "movie",
+     "name": "Year",
+     "pageSize": 20,
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "2026",
+        "2025",
+        "2024",
+        "2023",
+        "2022",
+        "2021",
+        "2020",
+        "2019",
+        "2018",
+        "2017",
+        "2016",
+        "2015",
+        "2014",
+        "2013",
+        "2012",
+        "2011",
+        "2010",
+        "2009",
+        "2008",
+        "2007",
+        "2006"
+       ],
+       "isRequired": false
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "tmdb.year",
+     "type": "series",
+     "name": "Year",
+     "pageSize": 20,
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "2026",
+        "2025",
+        "2024",
+        "2023",
+        "2022",
+        "2021",
+        "2020",
+        "2019",
+        "2018",
+        "2017",
+        "2016",
+        "2015",
+        "2014",
+        "2013",
+        "2012",
+        "2011",
+        "2010",
+        "2009",
+        "2008",
+        "2007",
+        "2006"
+       ],
+       "isRequired": false
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "tmdb.language",
+     "type": "movie",
+     "name": "Language",
+     "pageSize": 20,
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "English",
+        "Afrikaans",
+        "Albanian",
+        "Arabic",
+        "Armenian",
+        "Basque",
+        "Belarusian",
+        "Bengali",
+        "Breton",
+        "Bulgarian",
+        "Catalan",
+        "Chamorro",
+        "Croatian",
+        "Czech",
+        "Danish",
+        "Dutch",
+        "Esperanto",
+        "Estonian",
+        "Finnish",
+        "French",
+        "Gaelic",
+        "Galician",
+        "Georgian",
+        "German",
+        "Greek",
+        "Hebrew",
+        "Hindi",
+        "Hungarian",
+        "Indonesian",
+        "Irish",
+        "Italian",
+        "Japanese",
+        "Kannada",
+        "Kazakh",
+        "Kirghiz",
+        "Korean",
+        "Kurdish",
+        "Latvian",
+        "Lithuanian",
+        "Malay",
+        "Malayalam",
+        "Mandarin",
+        "Marathi",
+        "Nepali",
+        "Norwegian",
+        "Norwegian Bokmål",
+        "Occitan",
+        "Persian",
+        "Polish",
+        "Portuguese",
+        "Punjabi",
+        "Romanian",
+        "Russian",
+        "Serbian",
+        "Sinhalese",
+        "Slovak",
+        "Slovenian",
+        "Somali",
+        "Spanish",
+        "Swahili",
+        "Swedish",
+        "Tagalog",
+        "Tamil",
+        "Telugu",
+        "Thai",
+        "Turkish",
+        "Ukrainian",
+        "Urdu",
+        "Uzbek",
+        "Vietnamese",
+        "Welsh",
+        "Zulu"
+       ],
+       "isRequired": false
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "tmdb.language",
+     "type": "series",
+     "name": "Language",
+     "pageSize": 20,
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "English",
+        "Afrikaans",
+        "Albanian",
+        "Arabic",
+        "Armenian",
+        "Basque",
+        "Belarusian",
+        "Bengali",
+        "Breton",
+        "Bulgarian",
+        "Catalan",
+        "Chamorro",
+        "Croatian",
+        "Czech",
+        "Danish",
+        "Dutch",
+        "Esperanto",
+        "Estonian",
+        "Finnish",
+        "French",
+        "Gaelic",
+        "Galician",
+        "Georgian",
+        "German",
+        "Greek",
+        "Hebrew",
+        "Hindi",
+        "Hungarian",
+        "Indonesian",
+        "Irish",
+        "Italian",
+        "Japanese",
+        "Kannada",
+        "Kazakh",
+        "Kirghiz",
+        "Korean",
+        "Kurdish",
+        "Latvian",
+        "Lithuanian",
+        "Malay",
+        "Malayalam",
+        "Mandarin",
+        "Marathi",
+        "Nepali",
+        "Norwegian",
+        "Norwegian Bokmål",
+        "Occitan",
+        "Persian",
+        "Polish",
+        "Portuguese",
+        "Punjabi",
+        "Romanian",
+        "Russian",
+        "Serbian",
+        "Sinhalese",
+        "Slovak",
+        "Slovenian",
+        "Somali",
+        "Spanish",
+        "Swahili",
+        "Swedish",
+        "Tagalog",
+        "Tamil",
+        "Telugu",
+        "Thai",
+        "Turkish",
+        "Ukrainian",
+        "Urdu",
+        "Uzbek",
+        "Vietnamese",
+        "Welsh",
+        "Zulu"
+       ],
+       "isRequired": false
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "tmdb.trending",
+     "type": "movie",
+     "name": "Trending",
+     "pageSize": 20,
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Day",
+        "Week"
+       ],
+       "isRequired": false
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "tmdb.trending",
+     "type": "series",
+     "name": "Trending",
+     "pageSize": 20,
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Day",
+        "Week"
+       ],
+       "isRequired": false
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "tmdb.latest",
+     "type": "movie",
+     "name": "Latest Releases",
+     "pageSize": 20,
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Family",
+        "Fantasy",
+        "History",
+        "Horror",
+        "Music",
+        "Mystery",
+        "Romance",
+        "Science Fiction",
+        "TV Movie",
+        "Thriller",
+        "War",
+        "Western"
+       ],
+       "isRequired": false
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "tmdb.latest",
+     "type": "series",
+     "name": "Latest Releases",
+     "pageSize": 20,
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action & Adventure",
+        "Animation",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Family",
+        "Kids",
+        "Mystery",
+        "News",
+        "Reality",
+        "Sci-Fi & Fantasy",
+        "Soap",
+        "Talk",
+        "War & Politics",
+        "Western"
+       ],
+       "isRequired": false
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "tmdb.search",
+     "type": "movie",
+     "name": "Search",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true,
+       "options": []
+      }
+     ]
+    },
+    {
+     "id": "tmdb.search",
+     "type": "series",
+     "name": "Search",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true,
+       "options": []
+      }
+     ]
+    }
+   ]
+  },
+  "transportUrl": "https://94c8cb9f702d-tmdb-addon.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "community.tmdb.alternatives",
+   "version": "0.0.3",
+   "name": "TMDB Alternatives",
+   "description": "Provides a catalog for a few series (Netflix and similar) in alternative order.",
+   "logo": "https://i.imgur.com/D3zPfEq.png",
+   "resources": [
+    "catalog",
+    "meta"
+   ],
+   "types": [
+    "series"
+   ],
+   "idPrefixes": [
+    "tmdba"
+   ],
+   "catalogs": [
+    {
+     "id": "tmdb-alternatives",
+     "name": "TMDB Alternatives",
+     "type": "series",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": false
+      }
+     ]
+    }
+   ]
+  },
+  "transportUrl": "https://24dfd6fd4287-stremio-tmdb.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "community.anime.kitsu",
+   "version": "0.0.10",
+   "name": "Anime Kitsu",
+   "description": "Unofficial Kitsu.io anime catalog addon",
+   "logo": "https://i.imgur.com/7N6XGoO.png",
+   "background": "https://i.imgur.com/ym4n96o.png",
+   "resources": [
+    "catalog",
+    "meta",
+    "subtitles"
+   ],
+   "types": [
+    "anime",
+    "movie",
+    "series"
+   ],
+   "catalogs": [
+    {
+     "id": "kitsu-anime-trending",
+     "name": "Kitsu Trending",
+     "type": "anime"
+    },
+    {
+     "id": "kitsu-anime-airing",
+     "name": "Kitsu Top Airing",
+     "type": "anime",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ],
+     "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Sci-Fi",
+      "Space",
+      "Mystery",
+      "Magic",
+      "Supernatural",
+      "Police",
+      "Fantasy",
+      "Sports",
+      "Romance",
+      "Cars",
+      "Slice of Life",
+      "Racing",
+      "Horror",
+      "Psychological",
+      "Thriller",
+      "Martial Arts",
+      "Super Power",
+      "School",
+      "Ecchi",
+      "Vampire",
+      "Historical",
+      "Military",
+      "Dementia",
+      "Mecha",
+      "Demons",
+      "Samurai",
+      "Harem",
+      "Music",
+      "Parody",
+      "Shoujo Ai",
+      "Game",
+      "Shounen Ai",
+      "Kids",
+      "Hentai",
+      "Yuri",
+      "Yaoi",
+      "Anime Influenced",
+      "Gender Bender",
+      "Doujinshi",
+      "Mahou Shoujo",
+      "Mahou Shounen",
+      "Gore",
+      "Law",
+      "Cooking",
+      "Mature",
+      "Medical",
+      "Political",
+      "Tokusatsu",
+      "Youth",
+      "Workplace",
+      "Crime",
+      "Zombies",
+      "Documentary",
+      "Family",
+      "Food",
+      "Friendship",
+      "Tragedy"
+     ]
+    },
+    {
+     "id": "kitsu-anime-popular",
+     "name": "Kitsu Most Popular",
+     "type": "anime",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ],
+     "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Sci-Fi",
+      "Space",
+      "Mystery",
+      "Magic",
+      "Supernatural",
+      "Police",
+      "Fantasy",
+      "Sports",
+      "Romance",
+      "Cars",
+      "Slice of Life",
+      "Racing",
+      "Horror",
+      "Psychological",
+      "Thriller",
+      "Martial Arts",
+      "Super Power",
+      "School",
+      "Ecchi",
+      "Vampire",
+      "Historical",
+      "Military",
+      "Dementia",
+      "Mecha",
+      "Demons",
+      "Samurai",
+      "Harem",
+      "Music",
+      "Parody",
+      "Shoujo Ai",
+      "Game",
+      "Shounen Ai",
+      "Kids",
+      "Hentai",
+      "Yuri",
+      "Yaoi",
+      "Anime Influenced",
+      "Gender Bender",
+      "Doujinshi",
+      "Mahou Shoujo",
+      "Mahou Shounen",
+      "Gore",
+      "Law",
+      "Cooking",
+      "Mature",
+      "Medical",
+      "Political",
+      "Tokusatsu",
+      "Youth",
+      "Workplace",
+      "Crime",
+      "Zombies",
+      "Documentary",
+      "Family",
+      "Food",
+      "Friendship",
+      "Tragedy"
+     ]
+    },
+    {
+     "id": "kitsu-anime-rating",
+     "name": "Kitsu Highest Rated",
+     "type": "anime",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ],
+     "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Sci-Fi",
+      "Space",
+      "Mystery",
+      "Magic",
+      "Supernatural",
+      "Police",
+      "Fantasy",
+      "Sports",
+      "Romance",
+      "Cars",
+      "Slice of Life",
+      "Racing",
+      "Horror",
+      "Psychological",
+      "Thriller",
+      "Martial Arts",
+      "Super Power",
+      "School",
+      "Ecchi",
+      "Vampire",
+      "Historical",
+      "Military",
+      "Dementia",
+      "Mecha",
+      "Demons",
+      "Samurai",
+      "Harem",
+      "Music",
+      "Parody",
+      "Shoujo Ai",
+      "Game",
+      "Shounen Ai",
+      "Kids",
+      "Hentai",
+      "Yuri",
+      "Yaoi",
+      "Anime Influenced",
+      "Gender Bender",
+      "Doujinshi",
+      "Mahou Shoujo",
+      "Mahou Shounen",
+      "Gore",
+      "Law",
+      "Cooking",
+      "Mature",
+      "Medical",
+      "Political",
+      "Tokusatsu",
+      "Youth",
+      "Workplace",
+      "Crime",
+      "Zombies",
+      "Documentary",
+      "Family",
+      "Food",
+      "Friendship",
+      "Tragedy"
+     ]
+    },
+    {
+     "id": "kitsu-anime-list",
+     "name": "Kitsu",
+     "type": "anime",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true
+      },
+      {
+       "name": "lastVideosIds",
+       "isRequired": false,
+       "optionsLimit": 20
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    }
+   ],
+   "idPrefixes": [
+    "kitsu",
+    "mal",
+    "anilist",
+    "anidb"
+   ]
+  },
+  "transportUrl": "https://anime-kitsu.strem.fun/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ }
+]

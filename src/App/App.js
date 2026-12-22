@@ -15,10 +15,12 @@ const SearchParamsHandler = require('./SearchParamsHandler');
 const DeepLinkHandler = require('./DeepLinkHandler');
 const { default: ShellOpenHandler } = require('./ShellOpenHandler');
 const { default: UpdaterBanner } = require('./UpdaterBanner');
+const { default: WatchPartyPanel } = require('./WatchPartyPanel');
 const { default: ShortcutsModal } = require('./ShortcutsModal');
 const { default: GamepadModal } = require('./GamepadModal');
 const { default: ProfileSessionGate } = require('./ProfileSessionGate');
 const { default: useInterfaceScale } = require('./useInterfaceScale');
+const useStarterAddons = require('./useStarterAddons');
 const styles = require('./styles');
 
 const ProtectedRoutes = withCoreSuspender(Routes);
@@ -47,6 +49,7 @@ ThemeSync.propTypes = {
 const App = () => {
     const core = useCore();
     const profile = useProfile();
+    useStarterAddons(profile);
     const changeInterfaceScale = useInterfaceScale(profile);
     const { i18n } = useTranslation();
     const { shell } = usePlatform();
@@ -223,6 +226,7 @@ const App = () => {
                                     <ProfileSessionGate>
                                         <ProtectedRoutes />
                                     </ProfileSessionGate>
+                                    <WatchPartyPanel />
                                 </DiscordProvider>
                             </FullscreenProvider>
                         </ShortcutsProvider>

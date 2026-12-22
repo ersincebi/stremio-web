@@ -40,6 +40,8 @@ const { default: useKeyboardSeek } = require('./useKeyboardSeek');
 const { default: usePlaybackSpeedHold } = require('./usePlaybackSpeedHold');
 const { default: useStatistics } = require('./useStatistics');
 const useVideo = require('./useVideo');
+const usePartyVideo = require('stremio/common/WatchParty/usePartyVideo');
+const { default: party } = require('stremio/common/WatchParty/party');
 const { default: useAudio } = require('./useAudio');
 const { default: useSubtitles } = require('./useSubtitles');
 const styles = require('./styles');
@@ -90,7 +92,7 @@ const Player = () => {
     const isTorrent = typeof player.selected?.stream.infoHash === 'string' ||
         player.selected?.stream.url?.startsWith('magnet:') === true;
     const streamingServerOffline = streamingServer.settings?.type === 'Err';
-    const video = useVideo();
+    const video = usePartyVideo(useVideo(), { type, id, videoId, stream: player.selected?.stream, title: player.title });
     const videoLoading = video.state.buffering || !video.state.loaded;
     const loadingStatisticsEnabled = settings.playerLoadingStatistics === true;
     const statistics = useStatistics(player, streamingServer, loadingStatisticsEnabled && videoLoading ? 1000 : 5000);
@@ -436,6 +438,7 @@ const Player = () => {
 
     const onPlaybackSpeedChanged = React.useCallback((speed) => {
         video.setPlaybackSpeed(speed);
+        party.engine?.userSpeed(speed);
         streamStateChanged({ playbackSpeed: speed });
     }, [video.setPlaybackSpeed, streamStateChanged]);
 

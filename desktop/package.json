@@ -1,0 +1,19 @@
+{
+    "name": "ikili",
+    "productName": "Ikili",
+    "version": "0.2.0",
+    "description": "A personal desktop build of stremio-web with a watch-together mode",
+    "license": "GPL-2.0",
+    "private": true,
+    "main": "main.js",
+    "scripts": {
+        "start": "electron ."
+    },
+    "dependencies": {
+        "@ffmpeg-installer/ffmpeg": "^1.1.0",
+        "@ffprobe-installer/ffprobe": "^2.1.2"
+    },
+    "devDependencies": {
+        "electron": "45.8.2"
+    }
+}

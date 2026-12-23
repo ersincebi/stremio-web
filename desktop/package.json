@@ -1,7 +1,7 @@
 {
     "name": "ikili",
     "productName": "Ikili",
-    "version": "0.2.3",
+    "version": "0.2.5",
     "description": "A personal desktop build of stremio-web with a watch-together mode",
     "license": "GPL-2.0",
     "private": true,

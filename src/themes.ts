@@ -11,9 +11,10 @@ const defaultIcon = favicon?.href;
 export const getActiveSeasonalTheme = (date: Date) =>
     listThemes(themes.default, date).find(({ seasonal }) => seasonal);
 
-export const resolveThemeId = (selectedId: string | null, hasPremium: boolean, date: Date) => {
+export const resolveThemeId = (selectedId: string | null, hasPremium: boolean) => {
     if (selectedId && (hasPremium || selectedId === themes.default)) return selectedId;
-    return getActiveSeasonalTheme(date)?.manifest.id ?? themes.default;
+    // The seasonal theme (Christmas lights and so on) is not switched on by the date here, to keep the interface plain.
+    return themes.default;
 };
 
 export const applyTheme = (id?: string, date?: Date) => {

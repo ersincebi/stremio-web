@@ -1,6 +1,983 @@
 [
  {
   "manifest": {
+   "id": "com.linvo.cinemeta",
+   "version": "3.0.14",
+   "name": "Cinemeta",
+   "contactEmail": null,
+   "description": "The official addon for movie and series catalogs",
+   "logo": null,
+   "background": null,
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "catalog",
+    "meta",
+    "addon_catalog"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [
+    {
+     "id": "top",
+     "type": "movie",
+     "name": "Popular",
+     "extra": [
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Biography",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Family",
+        "Fantasy",
+        "History",
+        "Horror",
+        "Mystery",
+        "Romance",
+        "Sci-Fi",
+        "Sport",
+        "Thriller",
+        "War",
+        "Western"
+       ],
+       "optionsLimit": 1
+      },
+      {
+       "name": "search",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "top",
+     "type": "series",
+     "name": "Popular",
+     "extra": [
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Biography",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Family",
+        "Fantasy",
+        "History",
+        "Horror",
+        "Mystery",
+        "Romance",
+        "Sci-Fi",
+        "Sport",
+        "Thriller",
+        "War",
+        "Western",
+        "Reality-TV",
+        "Talk-Show",
+        "Game-Show"
+       ],
+       "optionsLimit": 1
+      },
+      {
+       "name": "search",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "year",
+     "type": "movie",
+     "name": "New",
+     "extra": [
+      {
+       "name": "genre",
+       "isRequired": true,
+       "options": [
+        "2026",
+        "2025",
+        "2024",
+        "2023",
+        "2022",
+        "2021",
+        "2020",
+        "2019",
+        "2018",
+        "2017",
+        "2016",
+        "2015",
+        "2014",
+        "2013",
+        "2012",
+        "2011",
+        "2010",
+        "2009",
+        "2008",
+        "2007",
+        "2006",
+        "2005",
+        "2004",
+        "2003",
+        "2002",
+        "2001",
+        "2000",
+        "1999",
+        "1998",
+        "1997",
+        "1996",
+        "1995",
+        "1994",
+        "1993",
+        "1992",
+        "1991",
+        "1990",
+        "1989",
+        "1988",
+        "1987",
+        "1986",
+        "1985",
+        "1984",
+        "1983",
+        "1982",
+        "1981",
+        "1980",
+        "1979",
+        "1978",
+        "1977",
+        "1976",
+        "1975",
+        "1974",
+        "1973",
+        "1972",
+        "1971",
+        "1970",
+        "1969",
+        "1968",
+        "1967",
+        "1966",
+        "1965",
+        "1964",
+        "1963",
+        "1962",
+        "1961",
+        "1960",
+        "1959",
+        "1958",
+        "1957",
+        "1956",
+        "1955",
+        "1954",
+        "1953",
+        "1952",
+        "1951",
+        "1950",
+        "1949",
+        "1948",
+        "1947",
+        "1946",
+        "1945",
+        "1944",
+        "1943",
+        "1942",
+        "1941",
+        "1940",
+        "1939",
+        "1938",
+        "1937",
+        "1936",
+        "1935",
+        "1934",
+        "1933",
+        "1932",
+        "1931",
+        "1930",
+        "1929",
+        "1928",
+        "1927",
+        "1926",
+        "1925",
+        "1924",
+        "1923",
+        "1922",
+        "1921",
+        "1920"
+       ],
+       "optionsLimit": 1
+      },
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "year",
+     "type": "series",
+     "name": "New",
+     "extra": [
+      {
+       "name": "genre",
+       "isRequired": true,
+       "options": [
+        "2026",
+        "2025",
+        "2024",
+        "2023",
+        "2022",
+        "2021",
+        "2020",
+        "2019",
+        "2018",
+        "2017",
+        "2016",
+        "2015",
+        "2014",
+        "2013",
+        "2012",
+        "2011",
+        "2010",
+        "2009",
+        "2008",
+        "2007",
+        "2006",
+        "2005",
+        "2004",
+        "2003",
+        "2002",
+        "2001",
+        "2000",
+        "1999",
+        "1998",
+        "1997",
+        "1996",
+        "1995",
+        "1994",
+        "1993",
+        "1992",
+        "1991",
+        "1990",
+        "1989",
+        "1988",
+        "1987",
+        "1986",
+        "1985",
+        "1984",
+        "1983",
+        "1982",
+        "1981",
+        "1980",
+        "1979",
+        "1978",
+        "1977",
+        "1976",
+        "1975",
+        "1974",
+        "1973",
+        "1972",
+        "1971",
+        "1970",
+        "1969",
+        "1968",
+        "1967",
+        "1966",
+        "1965",
+        "1964",
+        "1963",
+        "1962",
+        "1961",
+        "1960"
+       ],
+       "optionsLimit": 1
+      },
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "imdbRating",
+     "type": "movie",
+     "name": "Featured",
+     "extra": [
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Biography",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Family",
+        "Fantasy",
+        "History",
+        "Horror",
+        "Mystery",
+        "Romance",
+        "Sci-Fi",
+        "Sport",
+        "Thriller",
+        "War",
+        "Western"
+       ],
+       "optionsLimit": 1
+      },
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "imdbRating",
+     "type": "series",
+     "name": "Featured",
+     "extra": [
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Biography",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Family",
+        "Fantasy",
+        "History",
+        "Horror",
+        "Mystery",
+        "Romance",
+        "Sci-Fi",
+        "Sport",
+        "Thriller",
+        "War",
+        "Western",
+        "Reality-TV",
+        "Talk-Show",
+        "Game-Show"
+       ],
+       "optionsLimit": 1
+      },
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "last-videos",
+     "type": "series",
+     "name": "Last videos",
+     "extra": [
+      {
+       "name": "lastVideosIds",
+       "isRequired": true,
+       "options": [],
+       "optionsLimit": 100
+      }
+     ]
+    },
+    {
+     "id": "calendar-videos",
+     "type": "series",
+     "name": "Calendar videos",
+     "extra": [
+      {
+       "name": "calendarVideosIds",
+       "isRequired": true,
+       "options": [],
+       "optionsLimit": 100
+      }
+     ]
+    }
+   ],
+   "addonCatalogs": [
+    {
+     "id": "official",
+     "type": "all",
+     "name": "Official",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "official",
+     "type": "movie",
+     "name": "Official",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "official",
+     "type": "series",
+     "name": "Official",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "official",
+     "type": "channel",
+     "name": "Official",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "community",
+     "type": "all",
+     "name": "Community",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "community",
+     "type": "movie",
+     "name": "Community",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "community",
+     "type": "series",
+     "name": "Community",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "community",
+     "type": "channel",
+     "name": "Community",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "community",
+     "type": "tv",
+     "name": "Community",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "community",
+     "type": "Podcasts",
+     "name": "Community",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "community",
+     "type": "other",
+     "name": "Community",
+     "extraRequired": [],
+     "extraSupported": []
+    }
+   ],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://v3-cinemeta.strem.io/manifest.json",
+  "flags": {
+   "official": true,
+   "protected": true
+  }
+ },
+ {
+  "manifest": {
+   "id": "com.linvo.stremiochannels",
+   "version": "1.30.7",
+   "name": "YouTube",
+   "contactEmail": null,
+   "description": "Watch your favourite YouTube channels ad-free and get notified when they upload new videos.",
+   "logo": null,
+   "background": null,
+   "types": [
+    "channel"
+   ],
+   "resources": [
+    "catalog",
+    "meta"
+   ],
+   "idPrefixes": [
+    "yt_id:"
+   ],
+   "catalogs": [
+    {
+     "id": "top",
+     "type": "channel",
+     "name": null,
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "Animation",
+        "Automotive",
+        "Beauty & Fashion",
+        "Causes & Non-profits",
+        "Comedy",
+        "Cooking & Health",
+        "Film & Entertainment",
+        "From TV",
+        "Gaming",
+        "Lifestyle",
+        "Music",
+        "News & Politics",
+        "Sports"
+       ],
+       "optionsLimit": 1
+      },
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "videos",
+     "type": "channel",
+     "name": null,
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://v3-channels.strem.io/manifest.json",
+  "flags": {
+   "official": true,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.stremio.watchhub",
+   "version": "1.15.0",
+   "name": "WatchHub",
+   "contactEmail": null,
+   "description": "Find where to stream your favorite movies and shows amongst Netflix, iTunes, Hulu, Amazon, HBO GO and many others. Supports many countries.",
+   "logo": "https://www.strem.io/images/watchhub-logo.png",
+   "background": null,
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "stream"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://watchhub.strem.io/manifest.json",
+  "flags": {
+   "official": true,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.stremio.opensubtitles",
+   "version": "0.24.0",
+   "name": "OpenSubtitles",
+   "contactEmail": null,
+   "description": "The official add-on for subtitles from OpenSubtitles",
+   "logo": "http://www.strem.io/images/addons/opensubtitles-logo.png",
+   "background": null,
+   "types": [
+    "movie",
+    "other",
+    "series"
+   ],
+   "resources": [
+    "subtitles"
+   ],
+   "idPrefixes": null,
+   "catalogs": [],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://opensubtitles.strem.io/stremio/v1",
+  "flags": {
+   "official": true,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "com.stremio.thepiratebay.plus",
+   "version": "1.4.0",
+   "name": "ThePirateBay+",
+   "contactEmail": null,
+   "description": "Search for movies, series and anime from ThePirateBay",
+   "logo": "https://i.imgur.com/dPa2clS.png",
+   "background": "https://i.imgur.com/t8wVwcg.jpg",
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "stream"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://thepiratebay-plus.strem.fun/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "com.stremio.torrentio.addon",
+   "version": "0.0.15",
+   "name": "Torrentio",
+   "description": "Provides torrent streams from scraped torrent providers. Currently supports YTS(+), EZTV(+), RARBG(+), 1337x(+), EXT(+), ThePirateBay(+), KickassTorrents(+), TorrentGalaxy(+), UIndex(+), Knaben(+), MagnetDL(+), HorribleSubs(+), NyaaSi(+), AnimeTosho(+), TokyoTosho(+), AniDex(+), nekoBT(+), Rutor(+), Rutracker(+), Comando(+), BluDV(+), MicoLeaoDublado(+), Torrent9(+), ilCorSaRoNeRo(+), MejorTorrent(+), Wolfmax4k(+), Cinecalidad(+), BestTorrents(+). To configure providers, RealDebrid/Premiumize/AllDebrid/DebridLink/EasyDebrid/Offcloud/TorBox/Put.io/HighWay support and other settings visit https://torrentio.strem.fun",
+   "catalogs": [],
+   "resources": [
+    {
+     "name": "stream",
+     "types": [
+      "movie",
+      "series",
+      "anime"
+     ],
+     "idPrefixes": [
+      "tt",
+      "kitsu"
+     ]
+    }
+   ],
+   "types": [
+    "movie",
+    "series",
+    "anime",
+    "other"
+   ],
+   "background": "https://torrentio.strem.fun/images/background_v1.jpg",
+   "logo": "https://torrentio.strem.fun/images/logo_v1.png",
+   "behaviorHints": {
+    "configurable": true,
+    "configurationRequired": false
+   }
+  },
+  "transportUrl": "https://torrentio.strem.fun/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "community.yts",
+   "version": "0.0.2",
+   "name": "YTS",
+   "contactEmail": null,
+   "description": "Movies and torrent results from YTS",
+   "logo": "https://i2.wp.com/fosslovers.com/wp-content/uploads/2019/01/YTS-logo.png",
+   "background": null,
+   "types": [
+    "movie"
+   ],
+   "resources": [
+    "catalog",
+    "stream"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [
+    {
+     "id": "yts",
+     "type": "movie",
+     "name": "YTS",
+     "extra": [
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Biography",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Family",
+        "Fantasy",
+        "Film Noir",
+        "History",
+        "Horror",
+        "Music",
+        "Musical",
+        "Mystery",
+        "Romance",
+        "Sci-Fi",
+        "Short Film",
+        "Sport",
+        "Superhero",
+        "Thriller",
+        "War",
+        "Western"
+       ],
+       "optionsLimit": 1
+      }
+     ]
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://joaolvcm-stremio-yts.herokuapp.com/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "com.stremio.torrentio.addon",
+   "version": "0.0.15",
+   "name": "Torrentio",
+   "description": "Provides torrent streams from scraped torrent providers. Currently supports YTS(+), EZTV(+), RARBG(+), 1337x(+), EXT(+), ThePirateBay(+), KickassTorrents(+), TorrentGalaxy(+), UIndex(+), Knaben(+), MagnetDL(+), HorribleSubs(+), NyaaSi(+), AnimeTosho(+), TokyoTosho(+), AniDex(+), nekoBT(+), Rutor(-), Rutracker(-), Comando(-), BluDV(-), MicoLeaoDublado(-), Torrent9(-), ilCorSaRoNeRo(-), MejorTorrent(-), Wolfmax4k(-), Cinecalidad(-), BestTorrents(-). To configure providers, RealDebrid/Premiumize/AllDebrid/DebridLink/EasyDebrid/Offcloud/TorBox/Put.io/HighWay support and other settings visit https://torrentio.strem.fun",
+   "catalogs": [],
+   "resources": [
+    {
+     "name": "stream",
+     "types": [
+      "movie",
+      "series",
+      "anime"
+     ],
+     "idPrefixes": [
+      "tt",
+      "kitsu"
+     ]
+    }
+   ],
+   "types": [
+    "movie",
+    "series",
+    "anime",
+    "other"
+   ],
+   "background": "https://torrentio.strem.fun/images/background_v1.jpg",
+   "logo": "https://torrentio.strem.fun/images/logo_v1.png",
+   "behaviorHints": {
+    "configurable": true,
+    "configurationRequired": false
+   }
+  },
+  "transportUrl": "https://torrentio.strem.fun/lite/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "community.TorrentHane",
+   "version": "0.0.4",
+   "name": "TorrentHane",
+   "contactEmail": null,
+   "description": "TorrentHane Addon provides Turkish and International movie/series torrent streams from torrenthane.net with SD, HD, FHD or 4K options.",
+   "logo": "https://torrenthane.net/wp-content/uploads/torrenthaneicon.png",
+   "background": null,
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "stream"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://5a0d1888fa64-torrenthane.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "com.stremio.123movies.addon",
+   "version": "2.0.1",
+   "name": "123movies",
+   "contactEmail": null,
+   "description": "Watch movies and tv shows in HD. This addon provides direct links, an alternative to torrenting.",
+   "logo": "https://i.imgur.com/h8bXln2.png",
+   "background": null,
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "stream"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://movies123-strem.herokuapp.com/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.cinetorrent",
+   "version": "1.0.3",
+   "name": "CineTorrent",
+   "description": "Find Multi Language Torrent Streams for Movies and TV Shows supports (Brazilian Portuguese and English) - (TV Shows Support Comming Soon)",
+   "catalogs": [
+    {
+     "type": "movie",
+     "id": "top_movies",
+     "name": "CineTorrent - Top"
+    }
+   ],
+   "resources": [
+    "stream"
+   ],
+   "types": [
+    "movie",
+    "series"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "logo": "https://i.ibb.co/RDtR0q0/Logo.jpg"
+  },
+  "transportUrl": "https://150203dd784e-cinetorrent-addon.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
    "id": "org.imdbcatalogs",
    "version": "0.0.5",
    "logo": "https://londonfeministfilmfestival.files.wordpress.com/2017/05/imdb-logo.png",
@@ -202,100 +1179,61 @@
  },
  {
   "manifest": {
-   "id": "pw.ers.rottentomatoes",
-   "version": "1.0.7",
-   "name": "Rotten Tomatoes",
-   "description": "Certified Fresh Movies to Stream at Home and Best TV Shows.",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/4/45/Rotten_Tomatoes_alternative_logo.svg",
-   "background": "https://www.rottentomatoes.com/assets/pizza-pie/head-assets/images/RT_TwitterCard_2018.jpg",
-   "config": [
-    {
-     "key": "rpdb_key",
-     "type": "text",
-     "title": "RPDB API Key"
-    }
-   ],
-   "behaviorHints": {
-    "configurable": true
-   },
-   "catalogs": [
-    {
-     "name": "RT: Certified Fresh",
-     "type": "movie",
-     "id": "rtfresh_movie",
-     "extra": [
-      {
-       "name": "genre",
-       "isRequired": false,
-       "options": [
-        "Action",
-        "Adventure",
-        "Animation",
-        "Anime",
-        "Biography",
-        "Comedy",
-        "Crime",
-        "Documentary",
-        "Drama",
-        "Fantasy",
-        "LGBTQ+",
-        "History",
-        "Horror",
-        "Kids & Family",
-        "Mystery & Thriller",
-        "Romance",
-        "Sci-Fi",
-        "War",
-        "Western"
-       ]
-      }
-     ]
-    },
-    {
-     "name": "RT: Fresh TV Shows",
-     "type": "series",
-     "id": "rtfresh_series",
-     "extra": [
-      {
-       "name": "genre",
-       "isRequired": false,
-       "options": [
-        "Action",
-        "Adventure",
-        "Animation",
-        "Anime",
-        "Biography",
-        "Comedy",
-        "Crime",
-        "Documentary",
-        "Drama",
-        "Fantasy",
-        "LGBTQ+",
-        "History",
-        "Horror",
-        "Kids & Family",
-        "Mystery & Thriller",
-        "Romance",
-        "Sci-Fi",
-        "War",
-        "Western"
-       ]
-      }
-     ]
-    }
-   ],
-   "resources": [
-    "catalog"
-   ],
+   "id": "org.rottentomatoes",
+   "version": "0.0.3",
+   "name": "Rotten Tomatoes Catalogs",
+   "contactEmail": null,
+   "description": "Rotten Tomatoes Movie and Series lists. Supports optional settings to use Rating Posters from RPDB.",
+   "logo": "https://www.rottentomatoes.com/assets/pizza-pie/images/icons/global/cf-lg.3c29eff04f2.png",
+   "background": null,
    "types": [
     "movie",
     "series"
    ],
+   "resources": [
+    "catalog"
+   ],
    "idPrefixes": [
     "tt"
-   ]
+   ],
+   "catalogs": [
+    {
+     "id": "rt-movie-catalog",
+     "type": "movie",
+     "name": "Rotten Tomatoes",
+     "extra": [
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "rt-series-catalog",
+     "type": "series",
+     "name": "Rotten Tomatoes",
+     "extra": [
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": true,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
   },
-  "transportUrl": "https://7a82163c306e-rottentomatoes.baby-beamup.club/manifest.json",
+  "transportUrl": "https://rt.baby-supernode.xyz/manifest.json",
   "flags": {
    "official": false,
    "protected": false
@@ -303,78 +1241,1200 @@
  },
  {
   "manifest": {
-   "id": "pw.ers.netflix-catalog",
-   "logo": "https://play-lh.googleusercontent.com/TBRwjS_qfJCSj1m7zZB93FnpJM5fSpMA_wUlFDLxWAb45T9RmwBvQd5cWR5viJJOhkI",
-   "version": "1.1.1",
-   "name": "Streaming Catalogs",
-   "description": "Trending movies and series on Netflix, HBO Max, Disney+, Apple TV+ and more. Configure to choose your favourite services.",
-   "catalogs": [
-    {
-     "id": "nfx",
-     "type": "movie",
-     "name": "Netflix"
-    },
-    {
-     "id": "nfx",
-     "type": "series",
-     "name": "Netflix"
-    },
-    {
-     "id": "hbm",
-     "type": "movie",
-     "name": "HBO Max"
-    },
-    {
-     "id": "hbm",
-     "type": "series",
-     "name": "HBO Max"
-    },
-    {
-     "id": "dnp",
-     "type": "movie",
-     "name": "Disney+"
-    },
-    {
-     "id": "dnp",
-     "type": "series",
-     "name": "Disney+"
-    },
-    {
-     "id": "amp",
-     "type": "movie",
-     "name": "Prime  Video"
-    },
-    {
-     "id": "amp",
-     "type": "series",
-     "name": "Prime Video"
-    },
-    {
-     "id": "atp",
-     "type": "movie",
-     "name": "Apple TV+"
-    },
-    {
-     "id": "atp",
-     "type": "series",
-     "name": "Apple TV+"
-    }
-   ],
-   "resources": [
-    "catalog"
-   ],
+   "id": "com.porfanid.kickass",
+   "version": "2.0.1",
+   "name": "Kickass torrents",
+   "contactEmail": null,
+   "description": "Sample addon providing a lot of movies. Developed by Zircon.",
+   "logo": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthetechsutra.com%2Fwp-content%2Fuploads%2F2019%2F09%2FKickass-Torrents-Alternatives.jpg&f=1&nofb=1",
+   "background": null,
    "types": [
     "movie",
     "series"
    ],
+   "resources": [
+    "catalog",
+    "stream"
+   ],
+   "idPrefixes": null,
+   "catalogs": [
+    {
+     "id": "movie",
+     "type": "movie",
+     "name": null,
+     "extraRequired": [],
+     "extraSupported": []
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://stremio-kickass.herokuapp.com/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.jcb9090.popcorn",
+   "version": "1.0.0",
+   "name": "Popcorn Time",
+   "contactEmail": "JBC9090@tuta.io",
+   "description": "Watch from YTS and EZTV in Stremio",
+   "logo": null,
+   "background": "https://raw.githubusercontent.com/butterproject/butter-desktop/master/src/app/images/bg-header.jpg",
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "stream"
+   ],
+   "idPrefixes": null,
+   "catalogs": [
+    {
+     "id": "popularities.yts",
+     "type": "movie",
+     "name": "Popcorn Time",
+     "extraRequired": [],
+     "extraSupported": []
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://pct.ultimatestremioaddons.club/stremioget/stremio/v1",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.jcb9090.popcorn",
+   "version": "1.0.0",
+   "name": "Popcorn Time",
+   "contactEmail": "JBC9090@tuta.io",
+   "description": "Watch from YTS and EZTV in Stremio",
+   "logo": null,
+   "background": "https://raw.githubusercontent.com/butterproject/butter-desktop/master/src/app/images/bg-header.jpg",
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "stream"
+   ],
+   "idPrefixes": null,
+   "catalogs": [
+    {
+     "id": "popularities.yts",
+     "type": "movie",
+     "name": "Popcorn Time",
+     "extraRequired": [],
+     "extraSupported": []
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://pct.best4stremio.space/stremioget/stremio/v1",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.stremio.thepiratebay-catalog",
+   "version": "1.3.0",
+   "name": "ThePirateBay Catalog",
+   "description": "Addon providing a catalog and search from The Pirate Bay.",
+   "isFree": true,
+   "resources": [
+    "catalog",
+    "stream",
+    "meta"
+   ],
+   "logo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/02b4826d-e6a0-4129-8486-38b601edaa03/dcs8pfz-9e7d00ac-d2f7-4ff2-88cb-8466d383a96a.png",
+   "background": "https://www.wallpapertip.com/wmimgs/181-1815770_the-pirate-bay-the-pirate-bay-tracker-torrent.jpg",
+   "types": [
+    "movie",
+    "series"
+   ],
+   "contactEmail": "thanosdi@live.com",
+   "catalogs": [
+    {
+     "type": "movie",
+     "id": "tpbctlg-movies",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Movies",
+        "Movies DVDR",
+        "Music videos",
+        "Movie clips",
+        "HD - Movies",
+        "3D",
+        "Porn",
+        "Porn Movies",
+        "Porn 4k",
+        "Porn HD"
+       ],
+       "isRequired": false
+      }
+     ]
+    },
+    {
+     "type": "series",
+     "id": "tpbctlg-series",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "TV shows",
+        "HD - TV shows",
+        "Porn",
+        "Porn Recent"
+       ],
+       "isRequired": false
+      }
+     ]
+    },
+    {
+     "type": "movie",
+     "id": "Movies",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true
+      }
+     ]
+    },
+    {
+     "type": "series",
+     "id": "TV shows",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true
+      }
+     ]
+    },
+    {
+     "type": "series",
+     "id": "Porn",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true
+      }
+     ]
+    }
+   ],
+   "idPrefixes": [
+    "tpb_ctl"
+   ],
+   "idProperty": [
+    "imdb_id"
+   ]
+  },
+  "transportUrl": "https://5db836ec3ef8-thepiratebay-ctl.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "community.TorrentMafyaOrg",
+   "version": "1.0.3",
+   "name": "TorrentMafya",
+   "contactEmail": null,
+   "description": "TorrentMafya Addon provides movie/series torrent streams from torrentmafya.org with Turkish dubbing option if it is available in SD, HD, FHD or 4K.",
+   "logo": "https://raw.githubusercontent.com/gorlev/torrentmafya-stremio-addon/main/logo.png",
+   "background": null,
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "stream"
+   ],
    "idPrefixes": [
     "tt"
    ],
+   "catalogs": [],
+   "addonCatalogs": [],
    "behaviorHints": {
-    "configurable": true
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
    }
   },
-  "transportUrl": "https://7a82163c306e-stremio-netflix-catalog-addon.baby-beamup.club/manifest.json",
+  "transportUrl": "https://5a0d1888fa64-torrentmafya-stremio-addon.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.stremio.septimoarte",
+   "version": "3.0.0",
+   "name": "Séptimo arte v3",
+   "contactEmail": null,
+   "description": "Peliculas y series en español latino",
+   "logo": "https://media.tenor.com/images/37b0e37b7029aa54900c418a721042b4/tenor.gif",
+   "background": null,
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "catalog",
+    "stream"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [
+    {
+     "id": "Septimo arte",
+     "type": "movie",
+     "name": null,
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "Septimo arte",
+     "type": "series",
+     "name": null,
+     "extraRequired": [],
+     "extraSupported": []
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://app-septimoarte.herokuapp.com/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "mozg.stremio.cinemeta.beamup",
+   "version": "1.0.12",
+   "name": "cinemeta Extend",
+   "contactEmail": null,
+   "description": "This extension was created due to the need to display more years in the filter per year, the native Stremio extension allows you to filter only the last 15 years, I applied support that allows you to filter up to the last 150 years, (CINEMETA) displays 500 records instead of 100 records",
+   "logo": "https://s.gravatar.com/avatar/38385ec9b5375a77513a4dad6aebca08?s=256",
+   "background": "https://images.metahub.space/background/medium/tt0078748/img",
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "catalog"
+   ],
+   "idPrefixes": [
+    ""
+   ],
+   "catalogs": [
+    {
+     "id": "movie.top.cinemeta",
+     "type": "movie",
+     "name": "Top -️️ CINEMETA",
+     "extraRequired": [],
+     "extraSupported": [
+      "search",
+      "genre",
+      "skip"
+     ]
+    },
+    {
+     "id": "series.top.cinemeta",
+     "type": "series",
+     "name": "Top -️️ CINEMETA",
+     "extraRequired": [],
+     "extraSupported": [
+      "search",
+      "genre",
+      "skip"
+     ]
+    },
+    {
+     "id": "movie.year.cinemeta",
+     "type": "movie",
+     "name": "By year -️ CINEMETA️",
+     "extraRequired": [
+      "genre"
+     ],
+     "extraSupported": [
+      "genre"
+     ]
+    },
+    {
+     "id": "series.year.cinemeta",
+     "type": "series",
+     "name": "By year -️️ CINEMETA",
+     "extraRequired": [
+      "genre"
+     ],
+     "extraSupported": [
+      "genre"
+     ]
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://9b7c457c25d2-stremio-addon.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "anime.brasil.serie",
+   "version": "0.3.0",
+   "name": "Animes Brasil",
+   "contactEmail": null,
+   "description": "Animes em pt-BR. (RECOMENDAMOS O CATÁLOGO KITSU, MAS FUNCIONA COM TMDB E CINEMETA.)",
+   "logo": "https://i.imgur.com/vdphoC0.png",
+   "background": null,
+   "types": [
+    "series"
+   ],
+   "resources": [
+    "catalog",
+    "stream"
+   ],
+   "idPrefixes": null,
+   "catalogs": [
+    {
+     "id": "anime.top",
+     "type": "anime",
+     "name": null,
+     "extraRequired": [],
+     "extraSupported": [
+      "search",
+      "genre",
+      "skip"
+     ]
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://94c8cb9f702d-anime-tv-addon.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "com.herokuapp.bolly-strem",
+   "version": "1.2.0",
+   "name": "Bolly Strem",
+   "contactEmail": null,
+   "description": "Catalogs for Indian Movies and Series",
+   "logo": "https://i.ibb.co/fkns7LZ/bw-logo.png",
+   "background": "https://i.ibb.co/dgznpch/Bw-bg.png",
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "catalog",
+    "meta",
+    "stream"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [
+    {
+     "id": "top",
+     "type": "movie",
+     "name": "Top - Bolly Strem",
+     "extraRequired": [],
+     "extraSupported": [
+      "genre",
+      "skip",
+      "search"
+     ]
+    },
+    {
+     "id": "year",
+     "type": "movie",
+     "name": "By year - Bolly Strem",
+     "extraRequired": [
+      "genre"
+     ],
+     "extraSupported": [
+      "genre",
+      "skip"
+     ]
+    },
+    {
+     "id": "rating",
+     "type": "movie",
+     "name": "By Rating - Bolly Strem",
+     "extraRequired": [],
+     "extraSupported": [
+      "genre",
+      "skip"
+     ]
+    },
+    {
+     "id": "top",
+     "type": "series",
+     "name": "Top - Bolly Strem",
+     "extraRequired": [],
+     "extraSupported": [
+      "genre",
+      "skip",
+      "search"
+     ]
+    },
+    {
+     "id": "year",
+     "type": "series",
+     "name": "By year - Bolly Strem",
+     "extraRequired": [
+      "genre"
+     ],
+     "extraSupported": [
+      "genre",
+      "skip"
+     ]
+    },
+    {
+     "id": "rating",
+     "type": "series",
+     "name": "By Rating - Bolly Strem",
+     "extraRequired": [],
+     "extraSupported": [
+      "genre",
+      "skip"
+     ]
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://bolly-strem.herokuapp.com/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "com.sleeyax.cartoonextra",
+   "version": "0.0.1",
+   "name": "Cartoon Extra",
+   "contactEmail": null,
+   "description": "Watch free HTTP streams of cartoons from cartoonextra",
+   "logo": "https://i.imgur.com/aSI1e79.png",
+   "background": null,
+   "types": [
+    "series"
+   ],
+   "resources": [
+    "stream"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://cartoonextra.unlimited-fun.xyz/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "community.kimcartoon",
+   "version": "0.0.3",
+   "name": "KimCartoon",
+   "contactEmail": null,
+   "description": "KimCartoon Stremio Addon.\n Watch cartoons in high quality from KimCartoon",
+   "logo": null,
+   "background": null,
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "catalog",
+    "stream"
+   ],
+   "idPrefixes": null,
+   "catalogs": [
+    {
+     "id": "top",
+     "type": "movie",
+     "name": "KimCartoon Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "top",
+     "type": "series",
+     "name": "KimCartoon Series",
+     "extraRequired": [],
+     "extraSupported": []
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://kimcartoon-stremio-addon.herokuapp.com/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "lobo-guara-addon",
+   "version": "0.2.0",
+   "name": "Lobo-guara Series (BR addon)",
+   "contactEmail": null,
+   "description": "MP4 direct link based addon of dubbed series in brazilian portuguese",
+   "logo": "https://i.imgur.com/GQ47rBZ.jpg",
+   "background": null,
+   "types": [
+    "series"
+   ],
+   "resources": [
+    "stream"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://94c8cb9f702d-lobo-guara-addon.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.stremio.rarbg",
+   "version": "1.0.0",
+   "name": "RAR",
+   "contactEmail": "sebastien@chapu.is",
+   "description": "Watch content from RARBG in Stremio",
+   "logo": null,
+   "background": null,
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "stream"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://rarbg.best4stremio.space/stremioget/stremio/v1",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "com.sleeyax.wco",
+   "version": "0.0.2",
+   "name": "Watch Cartoon Online",
+   "contactEmail": null,
+   "description": "Watch HD and SD cartoons from thewatchcartoononline.tv",
+   "logo": "https://www.wcofun.com/logo.gif",
+   "background": "https://i.imgur.com/ERLkgpY.png",
+   "types": [
+    "series"
+   ],
+   "resources": [
+    "stream"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://wco.unlimited-fun.xyz/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "community.anime.kitsu",
+   "version": "0.0.10",
+   "name": "Anime Kitsu",
+   "description": "Unofficial Kitsu.io anime catalog addon",
+   "logo": "https://i.imgur.com/7N6XGoO.png",
+   "background": "https://i.imgur.com/ym4n96o.png",
+   "resources": [
+    "catalog",
+    "meta",
+    "subtitles"
+   ],
+   "types": [
+    "anime",
+    "movie",
+    "series"
+   ],
+   "catalogs": [
+    {
+     "id": "kitsu-anime-trending",
+     "name": "Kitsu Trending",
+     "type": "anime"
+    },
+    {
+     "id": "kitsu-anime-airing",
+     "name": "Kitsu Top Airing",
+     "type": "anime",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ],
+     "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Sci-Fi",
+      "Space",
+      "Mystery",
+      "Magic",
+      "Supernatural",
+      "Police",
+      "Fantasy",
+      "Sports",
+      "Romance",
+      "Cars",
+      "Slice of Life",
+      "Racing",
+      "Horror",
+      "Psychological",
+      "Thriller",
+      "Martial Arts",
+      "Super Power",
+      "School",
+      "Ecchi",
+      "Vampire",
+      "Historical",
+      "Military",
+      "Dementia",
+      "Mecha",
+      "Demons",
+      "Samurai",
+      "Harem",
+      "Music",
+      "Parody",
+      "Shoujo Ai",
+      "Game",
+      "Shounen Ai",
+      "Kids",
+      "Hentai",
+      "Yuri",
+      "Yaoi",
+      "Anime Influenced",
+      "Gender Bender",
+      "Doujinshi",
+      "Mahou Shoujo",
+      "Mahou Shounen",
+      "Gore",
+      "Law",
+      "Cooking",
+      "Mature",
+      "Medical",
+      "Political",
+      "Tokusatsu",
+      "Youth",
+      "Workplace",
+      "Crime",
+      "Zombies",
+      "Documentary",
+      "Family",
+      "Food",
+      "Friendship",
+      "Tragedy"
+     ]
+    },
+    {
+     "id": "kitsu-anime-popular",
+     "name": "Kitsu Most Popular",
+     "type": "anime",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ],
+     "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Sci-Fi",
+      "Space",
+      "Mystery",
+      "Magic",
+      "Supernatural",
+      "Police",
+      "Fantasy",
+      "Sports",
+      "Romance",
+      "Cars",
+      "Slice of Life",
+      "Racing",
+      "Horror",
+      "Psychological",
+      "Thriller",
+      "Martial Arts",
+      "Super Power",
+      "School",
+      "Ecchi",
+      "Vampire",
+      "Historical",
+      "Military",
+      "Dementia",
+      "Mecha",
+      "Demons",
+      "Samurai",
+      "Harem",
+      "Music",
+      "Parody",
+      "Shoujo Ai",
+      "Game",
+      "Shounen Ai",
+      "Kids",
+      "Hentai",
+      "Yuri",
+      "Yaoi",
+      "Anime Influenced",
+      "Gender Bender",
+      "Doujinshi",
+      "Mahou Shoujo",
+      "Mahou Shounen",
+      "Gore",
+      "Law",
+      "Cooking",
+      "Mature",
+      "Medical",
+      "Political",
+      "Tokusatsu",
+      "Youth",
+      "Workplace",
+      "Crime",
+      "Zombies",
+      "Documentary",
+      "Family",
+      "Food",
+      "Friendship",
+      "Tragedy"
+     ]
+    },
+    {
+     "id": "kitsu-anime-rating",
+     "name": "Kitsu Highest Rated",
+     "type": "anime",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ],
+     "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Sci-Fi",
+      "Space",
+      "Mystery",
+      "Magic",
+      "Supernatural",
+      "Police",
+      "Fantasy",
+      "Sports",
+      "Romance",
+      "Cars",
+      "Slice of Life",
+      "Racing",
+      "Horror",
+      "Psychological",
+      "Thriller",
+      "Martial Arts",
+      "Super Power",
+      "School",
+      "Ecchi",
+      "Vampire",
+      "Historical",
+      "Military",
+      "Dementia",
+      "Mecha",
+      "Demons",
+      "Samurai",
+      "Harem",
+      "Music",
+      "Parody",
+      "Shoujo Ai",
+      "Game",
+      "Shounen Ai",
+      "Kids",
+      "Hentai",
+      "Yuri",
+      "Yaoi",
+      "Anime Influenced",
+      "Gender Bender",
+      "Doujinshi",
+      "Mahou Shoujo",
+      "Mahou Shounen",
+      "Gore",
+      "Law",
+      "Cooking",
+      "Mature",
+      "Medical",
+      "Political",
+      "Tokusatsu",
+      "Youth",
+      "Workplace",
+      "Crime",
+      "Zombies",
+      "Documentary",
+      "Family",
+      "Food",
+      "Friendship",
+      "Tragedy"
+     ]
+    },
+    {
+     "id": "kitsu-anime-list",
+     "name": "Kitsu",
+     "type": "anime",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true
+      },
+      {
+       "name": "lastVideosIds",
+       "isRequired": false,
+       "optionsLimit": 20
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    }
+   ],
+   "idPrefixes": [
+    "kitsu",
+    "mal",
+    "anilist",
+    "anidb"
+   ]
+  },
+  "transportUrl": "https://anime-kitsu.strem.fun/manifest.json",
   "flags": {
    "official": false,
    "protected": false
@@ -873,6 +2933,41 @@
  },
  {
   "manifest": {
+   "id": "com.stremio.titlovi",
+   "version": "1.0.0",
+   "name": "Titlovi.com Subtitles",
+   "contactEmail": null,
+   "description": "Unofficial subtitle provider for Titlovi.com",
+   "logo": "https://static.titlovi.com/titlovicom/Content/Images/logo-big.png",
+   "background": null,
+   "types": [
+    "series",
+    "movie"
+   ],
+   "resources": [
+    "subtitles"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://stremio-titlovi-com.herokuapp.com/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
    "id": "community.tmdb.alternatives",
    "version": "0.0.3",
    "name": "TMDB Alternatives",
@@ -910,16 +3005,2530 @@
  },
  {
   "manifest": {
-   "id": "community.anime.kitsu",
-   "version": "0.0.10",
-   "name": "Anime Kitsu",
-   "description": "Unofficial Kitsu.io anime catalog addon",
-   "logo": "https://i.imgur.com/7N6XGoO.png",
-   "background": "https://i.imgur.com/ym4n96o.png",
+   "id": "org.community.turkcealtyaziorg",
+   "version": "1.1.1",
+   "name": "TurkceAltyazi.Org",
+   "logo": "https://raw.githubusercontent.com/gorlev/turkcealtyaziorg-stremio-addon/master/images/logo.png",
+   "description": "Bu eklenti,TurkceAltyazi.org'dan tüm Türkçe altyazıları alır ve Stremio'nuza getirir.",
+   "contactEmail": "gorlevdev@gmail.com",
+   "types": [
+    "movie",
+    "series"
+   ],
+   "background": "https://raw.githubusercontent.com/gorlev/turkcealtyaziorg-stremio-addon/master/images/background.webp",
+   "resources": [
+    "subtitles"
+   ],
+   "catalogs": [],
+   "idPrefixes": [
+    "tt"
+   ],
+   "behaviorHints": {
+    "configurable": true,
+    "configurationRequired": true
+   }
+  },
+  "transportUrl": "https://5a0d1888fa64-turkcealtyaziorg.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "Trailers.to",
+   "version": "1.0.0",
+   "name": "Trailers.to",
+   "contactEmail": "stremio@trailers.to",
+   "description": "Trailers.to: watch movies and TV shows on the largest streaming platform on the internet",
+   "logo": "https://trailers.to/images/logo-core-256.png",
+   "background": null,
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "stream"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://trailers.to/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "xyz.stremio.wizdom",
+   "contactEmail": "maor@magori.online",
+   "version": "2.6.2",
+   "catalogs": [],
+   "resources": [
+    "subtitles"
+   ],
+   "types": [
+    "movie",
+    "series"
+   ],
+   "name": "Wizdom Subtitles",
+   "description": "An unofficial Stremio addon for Hebrew subtitles from wizdom.xyz. Developed by Maor Development",
+   "logo": "https://i.ibb.co/KLYK0TH/wizdon256.png"
+  },
+  "transportUrl": "https://4b139a4b7f94-wizdom-stremio-v2.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "pw.ers.netflix-catalog",
+   "logo": "https://play-lh.googleusercontent.com/TBRwjS_qfJCSj1m7zZB93FnpJM5fSpMA_wUlFDLxWAb45T9RmwBvQd5cWR5viJJOhkI",
+   "version": "1.1.1",
+   "name": "Streaming Catalogs",
+   "description": "Trending movies and series on Netflix, HBO Max, Disney+, Apple TV+ and more. Configure to choose your favourite services.",
+   "catalogs": [
+    {
+     "id": "nfx",
+     "type": "movie",
+     "name": "Netflix"
+    },
+    {
+     "id": "nfx",
+     "type": "series",
+     "name": "Netflix"
+    },
+    {
+     "id": "hbm",
+     "type": "movie",
+     "name": "HBO Max"
+    },
+    {
+     "id": "hbm",
+     "type": "series",
+     "name": "HBO Max"
+    },
+    {
+     "id": "dnp",
+     "type": "movie",
+     "name": "Disney+"
+    },
+    {
+     "id": "dnp",
+     "type": "series",
+     "name": "Disney+"
+    },
+    {
+     "id": "amp",
+     "type": "movie",
+     "name": "Prime  Video"
+    },
+    {
+     "id": "amp",
+     "type": "series",
+     "name": "Prime Video"
+    },
+    {
+     "id": "atp",
+     "type": "movie",
+     "name": "Apple TV+"
+    },
+    {
+     "id": "atp",
+     "type": "series",
+     "name": "Apple TV+"
+    }
+   ],
+   "resources": [
+    "catalog"
+   ],
+   "types": [
+    "movie",
+    "series"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "behaviorHints": {
+    "configurable": true
+   }
+  },
+  "transportUrl": "https://7a82163c306e-stremio-netflix-catalog-addon.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.vplex.userstream",
+   "version": "1.1.0",
+   "name": "USTREAM",
+   "contactEmail": null,
+   "description": "This plugin will not work longer and shifted to Recent Stream.  Install Recent Stream.",
+   "logo": "https://images-platform.99static.com//jQmoFlrBFrlC5UdF9rVvA0mLS3g=/600x600:1199x1199/fit-in/500x500/99designs-contests-attachments/113/113743/attachment_113743867",
+   "background": null,
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "stream"
+   ],
+   "idPrefixes": [
+    "rstt"
+   ],
+   "catalogs": [],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://fierce-sea-84420.herokuapp.com/ustreamstremio/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "com.stremio.torrentio.catalog.addon",
+   "version": "1.0.2",
+   "name": "Torrent Catalogs",
+   "description": "Provides catalogs for movies/series/anime based on top seeded torrents. Requires Kitsu addon for anime.",
+   "logo": "https://i.ibb.co/w4BnkC9/GwxAcDV.png",
+   "background": "https://i.ibb.co/VtSfFP9/t8wVwcg.jpg",
+   "types": [
+    "movie",
+    "series",
+    "anime"
+   ],
+   "resources": [
+    "catalog"
+   ],
+   "catalogs": [
+    {
+     "id": "top-movies",
+     "type": "movie",
+     "name": "Top seeded",
+     "pageSize": 20,
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Yesterday",
+        "This Week",
+        "Last Week",
+        "This Month",
+        "Last Month",
+        "All Time"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ],
+     "genres": [
+      "Yesterday",
+      "This Week",
+      "Last Week",
+      "This Month",
+      "Last Month",
+      "All Time"
+     ]
+    },
+    {
+     "id": "top-series",
+     "type": "series",
+     "name": "Top seeded",
+     "pageSize": 20,
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Yesterday",
+        "This Week",
+        "Last Week",
+        "This Month",
+        "Last Month",
+        "All Time"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ],
+     "genres": [
+      "Yesterday",
+      "This Week",
+      "Last Week",
+      "This Month",
+      "Last Month",
+      "All Time"
+     ]
+    },
+    {
+     "id": "top-anime",
+     "type": "anime",
+     "name": "Top seeded",
+     "pageSize": 20,
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Yesterday",
+        "This Week",
+        "Last Week",
+        "This Month",
+        "Last Month",
+        "All Time"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ],
+     "genres": [
+      "Yesterday",
+      "This Week",
+      "Last Week",
+      "This Month",
+      "Last Month",
+      "All Time"
+     ]
+    }
+   ],
+   "behaviorHints": {
+    "configurable": false,
+    "configurationRequired": false
+   }
+  },
+  "transportUrl": "https://torrent-catalogs.strem.fun/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "com.stremio.sparrow.addon",
+   "version": "0.1.0",
+   "name": "sparrow",
+   "contactEmail": null,
+   "description": "Captain Jack Sparrow at your service",
+   "logo": null,
+   "background": null,
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "stream"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": true,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://sparrow.armazdaee.workers.dev/eyIzMG5hbWEtdXNlcnRva2VuIjoiODg2MWUwZjBiZWM5ZWIxNzk1YTE0ZmQwN2Q1YzE1NzRhMzRmNjQwNyJ9/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "pw.ers.custom.fb8dbc58fca9dff6f1f3ae5835e516ca",
+   "version": "0.0.2",
+   "name": "Stremio",
+   "contactEmail": null,
+   "description": "Addon created by https://custom-playlist.herokuapp.com",
+   "logo": "https://custom-playlist.herokuapp.com/m3u.png",
+   "background": null,
+   "types": [
+    "movie"
+   ],
    "resources": [
     "catalog",
     "meta",
-    "subtitles"
+    "stream"
+   ],
+   "idPrefixes": [
+    "fb8dbc58fca9dff6f1f3ae5835e516ca"
+   ],
+   "catalogs": [
+    {
+     "id": "fb8dbc58fca9dff6f1f3ae5835e516ca",
+     "type": "movie",
+     "name": "Stremio",
+     "extraRequired": [],
+     "extraSupported": []
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": true,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://custom-playlist.herokuapp.com/U3RyZW1pbzpodHRwcyUzQSUyRiUyRmdpdGh1Yi5jb20lMkZzdW5nc2hvbiUyRlBpbXBNeVN0cmVtaW8lMkZyZWxlYXNlcw%3D%3D/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.topseededzooqle",
+   "version": "0.0.1",
+   "name": "Top Seeded Movies & Series from Zooqle",
+   "contactEmail": null,
+   "description": "Add-on to show a Catalog for Zooqle's Top Seeded Movies & Series",
+   "logo": "https://www.saashub.com/images/app/service_logos/18/28ea71c28970/large.png",
+   "background": null,
+   "types": [
+    "movie"
+   ],
+   "resources": [
+    "catalog"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [
+    {
+     "id": "topmovieszooqle",
+     "type": "movie",
+     "name": "Top Seeded Movies by Zooqle",
+     "extra": [
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "topserieszooqle",
+     "type": "series",
+     "name": "Top Seeded Series by Zooqle",
+     "extra": [
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://zooq.baby-supernode.xyz/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "catalogs": [
+    {
+     "id": "tt0475900",
+     "name": "Anthony Bourdain: No Reservations",
+     "type": "series"
+    }
+   ],
+   "description": "Anthony Bourdain series at Dailymotion.com",
+   "id": "org.stremio.AnthonyBourdainFans",
+   "name": "Anthony Bourdain Fans",
+   "resources": [
+    "catalog",
+    {
+     "idPrefixes": [
+      "tt",
+      "hpy"
+     ],
+     "name": "meta",
+     "types": [
+      "series"
+     ]
+    },
+    {
+     "idPrefixes": [
+      "tt",
+      "hpy"
+     ],
+     "name": "stream",
+     "types": [
+      "series"
+     ]
+    }
+   ],
+   "types": [
+    "series"
+   ],
+   "version": "1.0.1"
+  },
+  "transportUrl": "https://ramonmedeiros.github.io/org.stremio.NoReservationDailyMotion/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "hentai-brasil-addon",
+   "version": "0.0.1",
+   "name": "Hentai Brasil",
+   "contactEmail": null,
+   "description": "NESCECITA DO THE MOIVE DATABASE ADDON PARA FUNCIONAR.",
+   "logo": "https://i.ibb.co/G9rDNZS/image.jpg",
+   "background": null,
+   "types": [
+    "series"
+   ],
+   "resources": [
+    "catalog",
+    "stream"
+   ],
+   "idPrefixes": null,
+   "catalogs": [
+    {
+     "id": "series.top",
+     "type": "series",
+     "name": null,
+     "extraRequired": [],
+     "extraSupported": [
+      "search",
+      "genre",
+      "skip"
+     ]
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": true,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://94c8cb9f702d-hentai-brasil.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "mhdzumair.addons.tamilblasters",
+   "version": "1.3.1",
+   "name": "Tamil Blasters",
+   "contactEmail": "mhdzumair@gmail",
+   "description": "TamilBlasters add-on for watch tamil, hindi, malayalam, kannada, english, dubbed movies & series . Created By: Mohamed Zumair. Source: https://github.com/mhdzumair/tamilblasters_streamio_addon",
+   "logo": "https://882b9915d0fe-stremio-tamilblasters.baby-beamup.club/static/tamilblasters.png",
+   "background": null,
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "catalog",
+    {
+     "name": "stream",
+     "types": [
+      "movie",
+      "series"
+     ],
+     "idPrefixes": [
+      "tt",
+      "tb"
+     ]
+    },
+    {
+     "name": "meta",
+     "types": [
+      "movie",
+      "series"
+     ],
+     "idPrefixes": [
+      "tt",
+      "tb"
+     ]
+    }
+   ],
+   "idPrefixes": null,
+   "catalogs": [
+    {
+     "id": "any_any",
+     "type": "movie",
+     "name": "TamilBlaster New Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "tamil_hdrip",
+     "type": "movie",
+     "name": "Tamil HD Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "tamil_tcrip",
+     "type": "movie",
+     "name": "Tamil TCRip/DVDScr/HDCAM Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "tamil_dubbed",
+     "type": "movie",
+     "name": "Tamil Dubbed Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "tamil_series",
+     "type": "series",
+     "name": "Tamil Series",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "malayalam_tcrip",
+     "type": "movie",
+     "name": "Malayalam TCRip/DVDScr/HDCAM Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "malayalam_hdrip",
+     "type": "movie",
+     "name": "Malayalam HD Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "malayalam_dubbed",
+     "type": "movie",
+     "name": "Malayalam Dubbed Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "malayalam_series",
+     "type": "series",
+     "name": "Malayalam Series",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "telugu_tcrip",
+     "type": "movie",
+     "name": "Telugu TCRip/DVDScr/HDCAM Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "telugu_hdrip",
+     "type": "movie",
+     "name": "Telugu HD Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "telugu_dubbed",
+     "type": "movie",
+     "name": "Telugu Dubbed Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "telugu_series",
+     "type": "series",
+     "name": "Telugu Series",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "hindi_tcrip",
+     "type": "movie",
+     "name": "Hindi TCRip/DVDScr/HDCAM Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "hindi_hdrip",
+     "type": "movie",
+     "name": "Hindi HD Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "hindi_dubbed",
+     "type": "movie",
+     "name": "Hindi Dubbed Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "hindi_series",
+     "type": "series",
+     "name": "Hindi Series",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "kannada_tcrip",
+     "type": "movie",
+     "name": "Kannada TCRip/DVDScr/HDCAM Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "kannada_hdrip",
+     "type": "movie",
+     "name": "Kannada HD Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "kannada_dubbed",
+     "type": "movie",
+     "name": "Kannada Dubbed Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "kannada_series",
+     "type": "series",
+     "name": "Kannada Series",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "english_hdrip",
+     "type": "movie",
+     "name": "English HD Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "english_tcrip",
+     "type": "movie",
+     "name": "English TCRip/DVDScr/HDCAM Movies",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "english_series",
+     "type": "series",
+     "name": "English Series",
+     "extraRequired": [],
+     "extraSupported": []
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://882b9915d0fe-stremio-tamilblasters.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "community.anime_ar",
+   "version": "0.0.4",
+   "name": "AnimeAR by dexter21767",
+   "description": "Addon for Streaming Anime with arabic subtitles by Dexter21767, Currently supports: animeblkom, Anime4up (partially)",
+   "logo": "https://i.imgur.com/lUt62kJ.png",
+   "background": "https://github.com/Stremio/stremio-art/raw/main/originals/shino.png",
+   "contactEmail": "ahmidiyasser@gmail.com",
+   "catalogs": [
+    {
+     "type": "anime",
+     "id": "anime4up",
+     "name": "Anime - anime4up",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "أطفال",
+        "أكشن",
+        "إيتشي",
+        "اثارة",
+        "العاب",
+        "بوليسي",
+        "تاريخي",
+        "جنون",
+        "جوسي",
+        "حربي",
+        "حريم",
+        "خارق للعادة",
+        "خيال علمي",
+        "دراما",
+        "رعب",
+        "رومانسي",
+        "رياضي",
+        "ساموراي",
+        "سحر",
+        "سينين",
+        "شريحة من الحياة",
+        "شوجو",
+        "شوجو اَي",
+        "شونين",
+        "شونين اي",
+        "شياطين",
+        "غموض",
+        "فضائي",
+        "فنتازيا",
+        "فنون قتالية",
+        "قوى خارقة",
+        "كوميدي",
+        "محاكاة ساخرة",
+        "مدرسي",
+        "مصاصي دماء",
+        "مغامرات",
+        "موسيقي",
+        "ميكا",
+        "نفسي"
+       ],
+       "isRequired": false
+      },
+      {
+       "name": "search",
+       "isRequired": false
+      }
+     ]
+    },
+    {
+     "type": "anime",
+     "id": "animeblkom_anime",
+     "name": "Anime - animeblkom",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false
+      },
+      {
+       "name": "search",
+       "isRequired": false
+      }
+     ]
+    },
+    {
+     "type": "anime",
+     "id": "animeblkom_series",
+     "name": "series - animeblkom",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false
+      }
+     ]
+    },
+    {
+     "type": "anime",
+     "id": "animeblkom_movie",
+     "name": "movies - animeblkom",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false
+      }
+     ]
+    },
+    {
+     "type": "anime",
+     "id": "animeblkom_ova",
+     "name": "OVA - animeblkom",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false
+      }
+     ]
+    },
+    {
+     "type": "anime",
+     "id": "animeblkom_ona",
+     "name": "ONA - animeblkom",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false
+      }
+     ]
+    }
+   ],
+   "resources": [
+    "stream",
+    "meta"
+   ],
+   "types": [
+    "movie",
+    "series",
+    "anime"
+   ],
+   "idPrefixes": [
+    "anime4up_id:",
+    "animeblkom_id"
+   ],
+   "behaviorHints": {
+    "configurable": false,
+    "configurationRequired": false
+   }
+  },
+  "transportUrl": "https://2ecbbd610840-anime-ar.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "community.kolkol",
+   "version": "0.1.1",
+   "name": "KOLKOL by dexter21767",
+   "contactEmail": "ahmidiyasser@gmail.com",
+   "description": "stream everything over https with multiple subtitles",
+   "logo": "https://static.netpop.app/img/loklok-white.png",
+   "background": "https://github.com/Stremio/stremio-art/raw/main/originals/reiphantomhive1.png",
+   "types": [
+    "movie",
+    "series",
+    "anime"
+   ],
+   "resources": [
+    "stream",
+    "meta"
+   ],
+   "idPrefixes": [
+    "kolkol_id:"
+   ],
+   "catalogs": [
+    {
+     "id": "kolkol_search",
+     "type": "KOLKOL",
+     "name": "KOLKOL search",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "All regions",
+     "type": "KOLKOL series",
+     "name": "All regions",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "America",
+     "type": "KOLKOL series",
+     "name": "America",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "Korea",
+     "type": "KOLKOL series",
+     "name": "Korea",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "U.K",
+     "type": "KOLKOL series",
+     "name": "U.K",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "Japan",
+     "type": "KOLKOL series",
+     "name": "Japan",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "Thailand",
+     "type": "KOLKOL series",
+     "name": "Thailand",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "Europe",
+     "type": "KOLKOL series",
+     "name": "Europe",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "China",
+     "type": "KOLKOL series",
+     "name": "China",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "India",
+     "type": "KOLKOL series",
+     "name": "India",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "Australia",
+     "type": "KOLKOL series",
+     "name": "Australia",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "Indonesia",
+     "type": "KOLKOL series",
+     "name": "Indonesia",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "other",
+     "type": "KOLKOL series",
+     "name": "other",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "All regions",
+     "type": "KOLKOL movie",
+     "name": "All regions",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "America",
+     "type": "KOLKOL movie",
+     "name": "America",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "Korea",
+     "type": "KOLKOL movie",
+     "name": "Korea",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "U.K",
+     "type": "KOLKOL movie",
+     "name": "U.K",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "Japan",
+     "type": "KOLKOL movie",
+     "name": "Japan",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "Thailand",
+     "type": "KOLKOL movie",
+     "name": "Thailand",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "Europe",
+     "type": "KOLKOL movie",
+     "name": "Europe",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "China",
+     "type": "KOLKOL movie",
+     "name": "China",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "India",
+     "type": "KOLKOL movie",
+     "name": "India",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "Australia",
+     "type": "KOLKOL movie",
+     "name": "Australia",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "Indonesia",
+     "type": "KOLKOL movie",
+     "name": "Indonesia",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "other",
+     "type": "KOLKOL movie",
+     "name": "other",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "All regions",
+     "type": "KOLKOL anime",
+     "name": "All regions",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "Japan",
+     "type": "KOLKOL anime",
+     "name": "Japan",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "other",
+     "type": "KOLKOL anime",
+     "name": "other",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://2ecbbd610840-kolkol.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "community.stream_ar",
+   "version": "0.2.5",
+   "name": "StreamAR by dexter21767",
+   "description": "Addon for Streaming from Arabic websites by Dexter21767, Currently supports: Akwam, wecima",
+   "logo": "https://i.imgur.com/qwdNq03.png",
+   "background": "https://github.com/Stremio/stremio-art/raw/main/originals/Bahad%C4%B1r%20Par%C4%B1ldar.png",
+   "contactEmail": "dexter21767@gmail.com",
+   "catalogs": [
+    {
+     "type": "wecima",
+     "id": "wecima_movie",
+     "name": "movies - wecima",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true
+      }
+     ]
+    },
+    {
+     "type": "wecima",
+     "id": "wecima_series",
+     "name": "Series - wecima",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true
+      }
+     ]
+    },
+    {
+     "type": "wecima",
+     "id": "wecima_anime",
+     "name": "Anime and Cartoons - wecima",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true
+      }
+     ]
+    },
+    {
+     "type": "wecima",
+     "id": "wecima_movie_new",
+     "name": "افلام جديدة",
+     "extra": [
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "type": "wecima",
+     "id": "wecima_movie_old",
+     "name": "افلام قديمة",
+     "extra": [
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "type": "wecima",
+     "id": "wecima_movie_best",
+     "name": "أفضل الافلام",
+     "extra": [
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "type": "wecima",
+     "id": "wecima_movie_top",
+     "name": "الاكثر شهرة",
+     "extra": [
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "type": "wecima",
+     "id": "wecima_movie_recent",
+     "name": "آخر الاضافات",
+     "extra": [
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "type": "wecima",
+     "id": "wecima_series_new",
+     "name": "مسلسلات جديدة",
+     "extra": [
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "type": "wecima",
+     "id": "wecima_series_old",
+     "name": "مسلسلات قديمة",
+     "extra": [
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "type": "wecima",
+     "id": "wecima_series_best",
+     "name": "أفضل المسلسلات",
+     "extra": [
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "type": "wecima",
+     "id": "wecima_series_top",
+     "name": "الاكثر شهرة",
+     "extra": [
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "type": "akwam",
+     "id": "akwam_movie",
+     "name": "Movies - akwam",
+     "extra": [
+      {
+       "name": "search"
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "type": "akwam",
+     "id": "akwam_series",
+     "name": "Series - akwam",
+     "extra": [
+      {
+       "name": "skip"
+      },
+      {
+       "name": "search"
+      }
+     ]
+    },
+    {
+     "type": "akwam",
+     "id": "akwam_show",
+     "name": "Shows - akwam",
+     "extra": [
+      {
+       "name": "skip"
+      },
+      {
+       "name": "search"
+      }
+     ]
+    }
+   ],
+   "resources": [
+    "catalog",
+    {
+     "name": "stream",
+     "types": [
+      "movie",
+      "series",
+      "anime"
+     ],
+     "idPrefixes": [
+      "wecima_id",
+      "akwam_id",
+      "tt",
+      "kitsu"
+     ]
+    },
+    {
+     "name": "meta",
+     "types": [
+      "movie",
+      "series",
+      "anime"
+     ],
+     "idPrefixes": [
+      "wecima_id",
+      "akwam_id"
+     ]
+    }
+   ],
+   "types": [
+    "movie",
+    "series",
+    "anime"
+   ],
+   "idPrefixes": [
+    "wecima_id",
+    "akwam_id"
+   ],
+   "behaviorHints": {
+    "configurable": false,
+    "configurationRequired": false
+   }
+  },
+  "transportUrl": "https://2ecbbd610840-stremio-ar.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "community.stream_ar",
+   "version": "0.2.2",
+   "name": "StreamAR by dexter21767",
+   "contactEmail": "dexter21767@gmail.com",
+   "description": "Addon for Streaming from Arabic websites by Dexter21767, Currently supports: Akwam, wecima",
+   "logo": "https://i.imgur.com/qwdNq03.png",
+   "background": "https://github.com/Stremio/stremio-art/raw/main/originals/Bahad%C4%B1r%20Par%C4%B1ldar.png",
+   "types": [
+    "movie",
+    "series",
+    "anime"
+   ],
+   "resources": [
+    "catalog",
+    {
+     "name": "stream",
+     "types": [
+      "movie",
+      "series",
+      "anime"
+     ],
+     "idPrefixes": [
+      "wecima_id",
+      "akwam_id",
+      "tt",
+      "kitsu"
+     ]
+    },
+    {
+     "name": "meta",
+     "types": [
+      "movie",
+      "series",
+      "anime"
+     ],
+     "idPrefixes": [
+      "wecima_id",
+      "akwam_id"
+     ]
+    }
+   ],
+   "idPrefixes": null,
+   "catalogs": [
+    {
+     "id": "wecima_movie",
+     "type": "wecima",
+     "name": "movies - wecima",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "wecima_series",
+     "type": "wecima",
+     "name": "Series - wecima",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "wecima_anime",
+     "type": "wecima",
+     "name": "Anime and Cartoons - wecima",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "wecima_movie_new",
+     "type": "wecima",
+     "name": "افلام جديدة",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "wecima_movie_old",
+     "type": "wecima",
+     "name": "افلام قديمة",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "wecima_movie_best",
+     "type": "wecima",
+     "name": "أفضل الافلام",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "wecima_movie_top",
+     "type": "wecima",
+     "name": "الاكثر شهرة",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "wecima_movie_recent",
+     "type": "wecima",
+     "name": "آخر الاضافات",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "wecima_series_new",
+     "type": "wecima",
+     "name": "مسلسلات جديدة",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "wecima_series_old",
+     "type": "wecima",
+     "name": "مسلسلات قديمة",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "wecima_series_best",
+     "type": "wecima",
+     "name": "أفضل المسلسلات",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "wecima_series_top",
+     "type": "wecima",
+     "name": "الاكثر شهرة",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "akwam_movie",
+     "type": "akwam",
+     "name": "Movies - akwam",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "akwam_series",
+     "type": "akwam",
+     "name": "Series - akwam",
+     "extraRequired": [],
+     "extraSupported": []
+    },
+    {
+     "id": "akwam_show",
+     "type": "akwam",
+     "name": "Shows - akwam",
+     "extraRequired": [],
+     "extraSupported": []
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://2ecbbd610840-stremio-ar.baby-beamup.club/manifest.json?fofa",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "community.kisskh",
+   "version": "0.0.5",
+   "name": "X-KH by dexter21767",
+   "contactEmail": "ahmidiyasser@gmail.com",
+   "description": "Stream Asian drama over https (with subtitles), by Dexter21767",
+   "logo": "https://kisskh.me/assets/icons/icon-192x192.png",
+   "background": "https://github.com/Stremio/stremio-art/raw/main/originals/reiphantomhive1.png",
+   "types": [
+    "movie",
+    "series",
+    "anime"
+   ],
+   "resources": [
+    {
+     "name": "stream",
+     "types": [
+      "movie",
+      "series",
+      "anime"
+     ],
+     "idPrefixes": [
+      "X-KH:"
+     ]
+    },
+    {
+     "name": "meta",
+     "types": [
+      "movie",
+      "series",
+      "anime"
+     ],
+     "idPrefixes": [
+      "X-KH:"
+     ]
+    }
+   ],
+   "idPrefixes": null,
+   "catalogs": [
+    {
+     "id": "1",
+     "type": "X-KH",
+     "name": "series",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "type": "X-KH",
+     "name": "movie",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "type": "X-KH",
+     "name": "anime",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "type": "series",
+     "name": "series - hollywood",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "type=2&status=1",
+     "type": "X-KH",
+     "name": "movie Ongoing",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "South Korea",
+        "Chinese",
+        "Thailand",
+        "Japanese",
+        "Hong Kong",
+        "Taiwan"
+       ],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "type=2&status=2",
+     "type": "X-KH",
+     "name": "movie Completed",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "South Korea",
+        "Chinese",
+        "Thailand",
+        "Japanese",
+        "Hong Kong",
+        "Taiwan"
+       ],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "type=1&status=1",
+     "type": "X-KH",
+     "name": "series Ongoing",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "South Korea",
+        "Chinese",
+        "Thailand",
+        "Japanese",
+        "Taiwan"
+       ],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "type=1&status=2",
+     "type": "X-KH",
+     "name": "series Completed",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "South Korea",
+        "Chinese",
+        "Thailand",
+        "Japanese",
+        "Taiwan"
+       ],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "type=4&status=1",
+     "type": "X-KH",
+     "name": "Hollywood Ongoing",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "type=4&status=2",
+     "type": "X-KH",
+     "name": "Hollywood Completed",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "type=3&status=1",
+     "type": "X-KH",
+     "name": "anime Ongoing",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "Chinese",
+        "Japanese"
+       ],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "type=3&status=2",
+     "type": "X-KH",
+     "name": "anime Completed",
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "Chinese",
+        "Japanese"
+       ],
+       "optionsLimit": 1
+      }
+     ]
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": true,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://2ecbbd610840-kisskh.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "hanime-tv-addon",
+   "version": "0.0.2",
+   "name": "Hanime.TV",
+   "contactEmail": null,
+   "description": "Watch hentai online free download HD on mobile phone tablet laptop desktop. Stream online, regularly released uncensored, subbed, in 720p and 1080p!",
+   "logo": null,
+   "background": null,
+   "types": [
+    "movie"
+   ],
+   "resources": [
+    "catalog",
+    "stream",
+    "meta"
+   ],
+   "idPrefixes": null,
+   "catalogs": [
+    {
+     "id": "top",
+     "type": "movie",
+     "name": null,
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "3d",
+        "ahegao",
+        "anal",
+        "bdsm",
+        "big boobs",
+        "blow job",
+        "bondage",
+        "boob job",
+        "censored",
+        "comedy",
+        "cosplay",
+        "creampie",
+        "dark skin",
+        "facial",
+        "fantasy",
+        "filmed",
+        "foot job",
+        "futanari",
+        "gangbang",
+        "glasses",
+        "hand job",
+        "harem",
+        "hd",
+        "horror",
+        "incest",
+        "inflation",
+        "lactation",
+        "loli",
+        "maid",
+        "masturbation",
+        "milf",
+        "mind break",
+        "mind control",
+        "monster",
+        "nekomimi",
+        "ntr",
+        "nurse",
+        "orgy",
+        "plot",
+        "pov",
+        "pregnant",
+        "public sex",
+        "rape",
+        "reverse rape",
+        "rimjob",
+        "scat",
+        "school girl",
+        "shota",
+        "softcore",
+        "swimsuit",
+        "teacher",
+        "tentacle",
+        "threesome",
+        "toys",
+        "trap",
+        "tsundere",
+        "ugly bastard",
+        "uncensored",
+        "vanilla",
+        "virgin",
+        "watersports",
+        "x-ray",
+        "yaoi",
+        "yuri"
+       ],
+       "optionsLimit": 1
+      }
+     ]
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": true,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://94c8cb9f702d-hanime-tv-addon.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.stremio.local",
+   "version": "1.10.0",
+   "name": "Local Files (without catalog support)",
+   "contactEmail": null,
+   "description": "Local add-on to find playable files: .torrent, .mp4, .mkv and .avi",
+   "logo": null,
+   "background": null,
+   "types": [
+    "movie",
+    "series",
+    "other"
+   ],
+   "resources": [
+    {
+     "name": "meta",
+     "types": [
+      "other"
+     ],
+     "idPrefixes": [
+      "local:",
+      "bt:"
+     ]
+    },
+    {
+     "name": "stream",
+     "types": [
+      "movie",
+      "series"
+     ],
+     "idPrefixes": [
+      "tt"
+     ]
+    }
+   ],
+   "idPrefixes": null,
+   "catalogs": [],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "http://127.0.0.1:11470/local-addon/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.publicdomainforeign",
+   "version": "1.0.1",
+   "name": "Public Domain Foreign Movies",
+   "contactEmail": null,
+   "description": "Free Foreign Movies that are either in the Public Domain or have been made Free to Watch by their authors.",
+   "logo": null,
+   "background": null,
+   "types": [
+    "movie"
+   ],
+   "resources": [
+    "stream",
+    "meta",
+    "catalog"
+   ],
+   "idPrefixes": [
+    "pdfm_"
+   ],
+   "catalogs": [
+    {
+     "id": "animated",
+     "type": "movie",
+     "name": "Animated",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "argentine",
+     "type": "movie",
+     "name": "Argentine",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "brazilian",
+     "type": "movie",
+     "name": "Brazilian",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "british",
+     "type": "movie",
+     "name": "British",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "chinese",
+     "type": "movie",
+     "name": "Chinese",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "danish",
+     "type": "movie",
+     "name": "Danish",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "egyptian",
+     "type": "movie",
+     "name": "Egyptian",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "filippino",
+     "type": "movie",
+     "name": "Filippino",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "french",
+     "type": "movie",
+     "name": "French",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "german",
+     "type": "movie",
+     "name": "German",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "icelandic",
+     "type": "movie",
+     "name": "Icelandic",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "indian-hindi",
+     "type": "movie",
+     "name": "Indian Hindi",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "iranian",
+     "type": "movie",
+     "name": "Iranian",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "israeli",
+     "type": "movie",
+     "name": "Israeli",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "italian",
+     "type": "movie",
+     "name": "Italian",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "japanese",
+     "type": "movie",
+     "name": "Japanese",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "kids",
+     "type": "movie",
+     "name": "Kids",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "mexican",
+     "type": "movie",
+     "name": "Mexican",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "moroccan",
+     "type": "movie",
+     "name": "Moroccan",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "russian",
+     "type": "movie",
+     "name": "Russian",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "south-korean",
+     "type": "movie",
+     "name": "South Korean",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "spanish",
+     "type": "movie",
+     "name": "Spanish",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "swedish",
+     "type": "movie",
+     "name": "Swedish",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "taiwanese",
+     "type": "movie",
+     "name": "Taiwanese",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "thai",
+     "type": "movie",
+     "name": "Thai",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    },
+    {
+     "id": "turkish",
+     "type": "movie",
+     "name": "Turkish",
+     "extraRequired": [],
+     "extraSupported": [
+      "search"
+     ]
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://foreign-movies.baby-supernode.xyz/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.stremio.animecatalogs",
+   "version": "1.0.3",
+   "name": "Dubbed Anime Catalogs",
+   "contactEmail": null,
+   "description": "Stremio catalogs for anime from: MyAnimeList, AniDB, AniList, Kitsu. Also supports filtering by dubbed and optional setting to use Rating Posters from RPDB.",
+   "logo": "https://1fe84bc728af-stremio-anime-catalogs.baby-beamup.club/addon-logo.png",
+   "background": "https://1fe84bc728af-stremio-anime-catalogs.baby-beamup.club/addon-background.jpg",
+   "types": [
+    "anime",
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "catalog",
+    "meta"
+   ],
+   "idPrefixes": [
+    "kitsu:"
+   ],
+   "catalogs": [
+    {
+     "id": "anime-catalogs-search",
+     "type": "anime",
+     "name": "Search",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": true,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://1fe84bc728af-stremio-anime-catalogs.baby-beamup.club/%7B%22dubbed%22%3A%22on%22%2C%22search%22%3A%22on%22%7D/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.stremio.animecatalogs",
+   "version": "1.0.3",
+   "name": "Dubbed Anime Catalogs",
+   "description": "Stremio catalogs for anime from: MyAnimeList, AniDB, AniList, Kitsu, aniSearch, LiveChart.me, Notify.Moe. Also supports filtering by dubbed and optional setting to use Rating Posters from RPDB.",
+   "background": "https://1fe84bc728af-stremio-anime-catalogs.baby-beamup.club/addon-background.jpg",
+   "logo": "https://1fe84bc728af-stremio-anime-catalogs.baby-beamup.club/addon-logo.png",
+   "resources": [
+    "catalog",
+    "meta"
    ],
    "types": [
     "anime",
@@ -928,14 +5537,9 @@
    ],
    "catalogs": [
     {
-     "id": "kitsu-anime-trending",
-     "name": "Kitsu Trending",
-     "type": "anime"
-    },
-    {
-     "id": "kitsu-anime-airing",
-     "name": "Kitsu Top Airing",
+     "id": "myanimelist_top-all-time",
      "type": "anime",
+     "name": "Dubbed Top All Time MyAnimeList",
      "extra": [
       {
        "name": "genre",
@@ -1006,75 +5610,12 @@
       {
        "name": "skip"
       }
-     ],
-     "genres": [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Drama",
-      "Sci-Fi",
-      "Space",
-      "Mystery",
-      "Magic",
-      "Supernatural",
-      "Police",
-      "Fantasy",
-      "Sports",
-      "Romance",
-      "Cars",
-      "Slice of Life",
-      "Racing",
-      "Horror",
-      "Psychological",
-      "Thriller",
-      "Martial Arts",
-      "Super Power",
-      "School",
-      "Ecchi",
-      "Vampire",
-      "Historical",
-      "Military",
-      "Dementia",
-      "Mecha",
-      "Demons",
-      "Samurai",
-      "Harem",
-      "Music",
-      "Parody",
-      "Shoujo Ai",
-      "Game",
-      "Shounen Ai",
-      "Kids",
-      "Hentai",
-      "Yuri",
-      "Yaoi",
-      "Anime Influenced",
-      "Gender Bender",
-      "Doujinshi",
-      "Mahou Shoujo",
-      "Mahou Shounen",
-      "Gore",
-      "Law",
-      "Cooking",
-      "Mature",
-      "Medical",
-      "Political",
-      "Tokusatsu",
-      "Youth",
-      "Workplace",
-      "Crime",
-      "Zombies",
-      "Documentary",
-      "Family",
-      "Food",
-      "Friendship",
-      "Tragedy"
      ]
     },
     {
-     "id": "kitsu-anime-popular",
-     "name": "Kitsu Most Popular",
+     "id": "myanimelist_top-airing",
      "type": "anime",
+     "name": "Dubbed Top Airing MyAnimeList",
      "extra": [
       {
        "name": "genre",
@@ -1145,75 +5686,12 @@
       {
        "name": "skip"
       }
-     ],
-     "genres": [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Drama",
-      "Sci-Fi",
-      "Space",
-      "Mystery",
-      "Magic",
-      "Supernatural",
-      "Police",
-      "Fantasy",
-      "Sports",
-      "Romance",
-      "Cars",
-      "Slice of Life",
-      "Racing",
-      "Horror",
-      "Psychological",
-      "Thriller",
-      "Martial Arts",
-      "Super Power",
-      "School",
-      "Ecchi",
-      "Vampire",
-      "Historical",
-      "Military",
-      "Dementia",
-      "Mecha",
-      "Demons",
-      "Samurai",
-      "Harem",
-      "Music",
-      "Parody",
-      "Shoujo Ai",
-      "Game",
-      "Shounen Ai",
-      "Kids",
-      "Hentai",
-      "Yuri",
-      "Yaoi",
-      "Anime Influenced",
-      "Gender Bender",
-      "Doujinshi",
-      "Mahou Shoujo",
-      "Mahou Shounen",
-      "Gore",
-      "Law",
-      "Cooking",
-      "Mature",
-      "Medical",
-      "Political",
-      "Tokusatsu",
-      "Youth",
-      "Workplace",
-      "Crime",
-      "Zombies",
-      "Documentary",
-      "Family",
-      "Food",
-      "Friendship",
-      "Tragedy"
      ]
     },
     {
-     "id": "kitsu-anime-rating",
-     "name": "Kitsu Highest Rated",
+     "id": "myanimelist_top-series",
      "type": "anime",
+     "name": "Dubbed Top Series MyAnimeList",
      "extra": [
       {
        "name": "genre",
@@ -1284,99 +5762,2478 @@
       {
        "name": "skip"
       }
-     ],
-     "genres": [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Drama",
-      "Sci-Fi",
-      "Space",
-      "Mystery",
-      "Magic",
-      "Supernatural",
-      "Police",
-      "Fantasy",
-      "Sports",
-      "Romance",
-      "Cars",
-      "Slice of Life",
-      "Racing",
-      "Horror",
-      "Psychological",
-      "Thriller",
-      "Martial Arts",
-      "Super Power",
-      "School",
-      "Ecchi",
-      "Vampire",
-      "Historical",
-      "Military",
-      "Dementia",
-      "Mecha",
-      "Demons",
-      "Samurai",
-      "Harem",
-      "Music",
-      "Parody",
-      "Shoujo Ai",
-      "Game",
-      "Shounen Ai",
-      "Kids",
-      "Hentai",
-      "Yuri",
-      "Yaoi",
-      "Anime Influenced",
-      "Gender Bender",
-      "Doujinshi",
-      "Mahou Shoujo",
-      "Mahou Shounen",
-      "Gore",
-      "Law",
-      "Cooking",
-      "Mature",
-      "Medical",
-      "Political",
-      "Tokusatsu",
-      "Youth",
-      "Workplace",
-      "Crime",
-      "Zombies",
-      "Documentary",
-      "Family",
-      "Food",
-      "Friendship",
-      "Tragedy"
      ]
     },
     {
-     "id": "kitsu-anime-list",
-     "name": "Kitsu",
+     "id": "myanimelist_top-movies",
+     "type": "anime",
+     "name": "Dubbed Top Movies MyAnimeList",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "myanimelist_popular",
+     "type": "anime",
+     "name": "Dubbed Popular MyAnimeList",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "myanimelist_most-favorited",
+     "type": "anime",
+     "name": "Dubbed Most Favorited MyAnimeList",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "anidb_popular",
+     "type": "anime",
+     "name": "Dubbed Popular AniDB",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "anidb_latest-started",
+     "type": "anime",
+     "name": "Dubbed Latest Started AniDB",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "anidb_latest-ended",
+     "type": "anime",
+     "name": "Dubbed Latest Ended AniDB",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "anidb_best-of-10s",
+     "type": "anime",
+     "name": "Dubbed Best of 10s AniDB",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "anidb_best-of-00s",
+     "type": "anime",
+     "name": "Dubbed Best of 00s AniDB",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "anidb_best-of-90s",
+     "type": "anime",
+     "name": "Dubbed Best of 90s AniDB",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "anidb_best-of-80s",
+     "type": "anime",
+     "name": "Dubbed Best of 80s AniDB",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "anilist_trending-now",
+     "type": "anime",
+     "name": "Dubbed Trending Now AniList",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "anilist_popular-this-season",
+     "type": "anime",
+     "name": "Dubbed Popular This Season AniList",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "anilist_upcoming-next-season",
+     "type": "anime",
+     "name": "Dubbed Upcoming Next Season AniList",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "anilist_all-time-popular",
+     "type": "anime",
+     "name": "Dubbed All Time Popular AniList",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "anilist_top-anime",
+     "type": "anime",
+     "name": "Dubbed Top Anime AniList",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "kitsu_top-airing",
+     "type": "anime",
+     "name": "Dubbed Top Airing Kitsu",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "kitsu_most-popular",
+     "type": "anime",
+     "name": "Dubbed Most Popular Kitsu",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "kitsu_highest-rated",
+     "type": "anime",
+     "name": "Dubbed Highest Rated Kitsu",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "kitsu_newest",
+     "type": "anime",
+     "name": "Dubbed Newest Kitsu",
+     "extra": [
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Drama",
+        "Sci-Fi",
+        "Space",
+        "Mystery",
+        "Magic",
+        "Supernatural",
+        "Police",
+        "Fantasy",
+        "Sports",
+        "Romance",
+        "Cars",
+        "Slice of Life",
+        "Racing",
+        "Horror",
+        "Psychological",
+        "Thriller",
+        "Martial Arts",
+        "Super Power",
+        "School",
+        "Ecchi",
+        "Vampire",
+        "Historical",
+        "Military",
+        "Dementia",
+        "Mecha",
+        "Demons",
+        "Samurai",
+        "Harem",
+        "Music",
+        "Parody",
+        "Shoujo Ai",
+        "Game",
+        "Shounen Ai",
+        "Kids",
+        "Hentai",
+        "Yuri",
+        "Yaoi",
+        "Anime Influenced",
+        "Gender Bender",
+        "Doujinshi",
+        "Mahou Shoujo",
+        "Mahou Shounen",
+        "Gore",
+        "Law",
+        "Cooking",
+        "Mature",
+        "Medical",
+        "Political",
+        "Tokusatsu",
+        "Youth",
+        "Workplace",
+        "Crime",
+        "Zombies",
+        "Documentary",
+        "Family",
+        "Food",
+        "Friendship",
+        "Tragedy"
+       ]
+      },
+      {
+       "name": "skip"
+      }
+     ]
+    },
+    {
+     "id": "anime-catalogs-search",
+     "name": "Search",
      "type": "anime",
      "extra": [
       {
        "name": "search",
        "isRequired": true
-      },
-      {
-       "name": "lastVideosIds",
-       "isRequired": false,
-       "optionsLimit": 20
-      },
-      {
-       "name": "skip"
       }
      ]
     }
    ],
    "idPrefixes": [
-    "kitsu",
-    "mal",
-    "anilist",
-    "anidb"
+    "kitsu:"
+   ],
+   "behaviorHints": {}
+  },
+  "transportUrl": "https://1fe84bc728af-stremio-anime-catalogs.baby-beamup.club/%7B%22dubbed%22%3A%22on%22%2C%22search%22%3A%22on%22%2C%22myanimelist_top-all-time%22%3A%22on%22%2C%22myanimelist_top-airing%22%3A%22on%22%2C%22myanimelist_top-series%22%3A%22on%22%2C%22myanimelist_top-movies%22%3A%22on%22%2C%22myanimelist_popular%22%3A%22on%22%2C%22myanimelist_most-favorited%22%3A%22on%22%2C%22anidb_popular%22%3A%22on%22%2C%22anidb_latest-started%22%3A%22on%22%2C%22anidb_latest-ended%22%3A%22on%22%2C%22anidb_best-of-10s%22%3A%22on%22%2C%22anidb_best-of-00s%22%3A%22on%22%2C%22anidb_best-of-90s%22%3A%22on%22%2C%22anidb_best-of-80s%22%3A%22on%22%2C%22anilist_trending-now%22%3A%22on%22%2C%22anilist_popular-this-season%22%3A%22on%22%2C%22anilist_upcoming-next-season%22%3A%22on%22%2C%22anilist_all-time-popular%22%3A%22on%22%2C%22anilist_top-anime%22%3A%22on%22%2C%22kitsu_top-airing%22%3A%22on%22%2C%22kitsu_most-popular%22%3A%22on%22%2C%22kitsu_highest-rated%22%3A%22on%22%2C%22kitsu_newest%22%3A%22on%22%7D/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "eurc24fi1a8wmoefxzmy3qhyo",
+   "version": "1.0.0",
+   "name": "[ Hanime.TV ] ",
+   "contactEmail": null,
+   "description": "(working anime-src version) Enjoy your unlimited hentai & anime collection. https://github.com/anime-src/hanime-stremio",
+   "logo": null,
+   "background": null,
+   "types": [
+    "movie"
+   ],
+   "resources": [
+    "catalog",
+    "stream",
+    "meta"
+   ],
+   "idPrefixes": null,
+   "catalogs": [
+    {
+     "id": "newset",
+     "type": "Adult",
+     "name": "Hanime: Newset",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "3d",
+        "ahegao",
+        "anal",
+        "bdsm",
+        "big boobs",
+        "blow job",
+        "bondage",
+        "boob job",
+        "censored",
+        "comedy",
+        "cosplay",
+        "creampie",
+        "dark skin",
+        "facial",
+        "fantasy",
+        "filmed",
+        "foot job",
+        "futanari",
+        "gangbang",
+        "glasses",
+        "hand job",
+        "harem",
+        "hd",
+        "horror",
+        "incest",
+        "inflation",
+        "lactation",
+        "loli",
+        "maid",
+        "masturbation",
+        "milf",
+        "mind break",
+        "mind control",
+        "monster",
+        "nekomimi",
+        "ntr",
+        "nurse",
+        "orgy",
+        "plot",
+        "pov",
+        "pregnant",
+        "public sex",
+        "rape",
+        "reverse rape",
+        "rimjob",
+        "scat",
+        "school girl",
+        "shota",
+        "softcore",
+        "swimsuit",
+        "teacher",
+        "tentacle",
+        "threesome",
+        "toys",
+        "trap",
+        "tsundere",
+        "ugly bastard",
+        "uncensored",
+        "vanilla",
+        "virgin",
+        "watersports",
+        "x-ray",
+        "yaoi",
+        "yuri"
+       ],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "recent",
+     "type": "Adult",
+     "name": "Hanime: Recent",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "3d",
+        "ahegao",
+        "anal",
+        "bdsm",
+        "big boobs",
+        "blow job",
+        "bondage",
+        "boob job",
+        "censored",
+        "comedy",
+        "cosplay",
+        "creampie",
+        "dark skin",
+        "facial",
+        "fantasy",
+        "filmed",
+        "foot job",
+        "futanari",
+        "gangbang",
+        "glasses",
+        "hand job",
+        "harem",
+        "hd",
+        "horror",
+        "incest",
+        "inflation",
+        "lactation",
+        "loli",
+        "maid",
+        "masturbation",
+        "milf",
+        "mind break",
+        "mind control",
+        "monster",
+        "nekomimi",
+        "ntr",
+        "nurse",
+        "orgy",
+        "plot",
+        "pov",
+        "pregnant",
+        "public sex",
+        "rape",
+        "reverse rape",
+        "rimjob",
+        "scat",
+        "school girl",
+        "shota",
+        "softcore",
+        "swimsuit",
+        "teacher",
+        "tentacle",
+        "threesome",
+        "toys",
+        "trap",
+        "tsundere",
+        "ugly bastard",
+        "uncensored",
+        "vanilla",
+        "virgin",
+        "watersports",
+        "x-ray",
+        "yaoi",
+        "yuri"
+       ],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "mostlikes",
+     "type": "Adult",
+     "name": "Hanime: Most likes",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "3d",
+        "ahegao",
+        "anal",
+        "bdsm",
+        "big boobs",
+        "blow job",
+        "bondage",
+        "boob job",
+        "censored",
+        "comedy",
+        "cosplay",
+        "creampie",
+        "dark skin",
+        "facial",
+        "fantasy",
+        "filmed",
+        "foot job",
+        "futanari",
+        "gangbang",
+        "glasses",
+        "hand job",
+        "harem",
+        "hd",
+        "horror",
+        "incest",
+        "inflation",
+        "lactation",
+        "loli",
+        "maid",
+        "masturbation",
+        "milf",
+        "mind break",
+        "mind control",
+        "monster",
+        "nekomimi",
+        "ntr",
+        "nurse",
+        "orgy",
+        "plot",
+        "pov",
+        "pregnant",
+        "public sex",
+        "rape",
+        "reverse rape",
+        "rimjob",
+        "scat",
+        "school girl",
+        "shota",
+        "softcore",
+        "swimsuit",
+        "teacher",
+        "tentacle",
+        "threesome",
+        "toys",
+        "trap",
+        "tsundere",
+        "ugly bastard",
+        "uncensored",
+        "vanilla",
+        "virgin",
+        "watersports",
+        "x-ray",
+        "yaoi",
+        "yuri"
+       ],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "mostviews",
+     "type": "Adult",
+     "name": "Hanime: Most Views",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "3d",
+        "ahegao",
+        "anal",
+        "bdsm",
+        "big boobs",
+        "blow job",
+        "bondage",
+        "boob job",
+        "censored",
+        "comedy",
+        "cosplay",
+        "creampie",
+        "dark skin",
+        "facial",
+        "fantasy",
+        "filmed",
+        "foot job",
+        "futanari",
+        "gangbang",
+        "glasses",
+        "hand job",
+        "harem",
+        "hd",
+        "horror",
+        "incest",
+        "inflation",
+        "lactation",
+        "loli",
+        "maid",
+        "masturbation",
+        "milf",
+        "mind break",
+        "mind control",
+        "monster",
+        "nekomimi",
+        "ntr",
+        "nurse",
+        "orgy",
+        "plot",
+        "pov",
+        "pregnant",
+        "public sex",
+        "rape",
+        "reverse rape",
+        "rimjob",
+        "scat",
+        "school girl",
+        "shota",
+        "softcore",
+        "swimsuit",
+        "teacher",
+        "tentacle",
+        "threesome",
+        "toys",
+        "trap",
+        "tsundere",
+        "ugly bastard",
+        "uncensored",
+        "vanilla",
+        "virgin",
+        "watersports",
+        "x-ray",
+        "yaoi",
+        "yuri"
+       ],
+       "optionsLimit": 1
+      }
+     ]
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": true,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://a0da031547f5-hanime-stremio-main.baby-beamup.club/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.stremio.opensubtitlesv3",
+   "version": "1.0.0",
+   "name": "OpenSubtitles v3",
+   "contactEmail": null,
+   "description": null,
+   "logo": null,
+   "background": null,
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "subtitles"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://opensubtitles-v3.strem.io/manifest.json",
+  "flags": {
+   "official": true,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "community.anime-ation-vietsub",
+   "version": "0.0.2-2",
+   "name": "Anime-ation",
+   "contactEmail": null,
+   "description": "🇻🇳Hoạt hình trung quốc + Anime Vietsub",
+   "logo": "https://i.ibb.co/JxSpwNC/icon.png",
+   "background": "https://i.ibb.co/nPS7FKm/background.jpg",
+   "types": [
+    "movie",
+    "series",
+    "Anime Vietsub",
+    "CN Animation"
+   ],
+   "resources": [
+    "catalog",
+    "meta",
+    "stream"
+   ],
+   "idPrefixes": [
+    "animeweb:",
+    "hhtq:",
+    "hhhkungfu:"
+   ],
+   "catalogs": [
+    {
+     "id": "animeweb",
+     "type": "Anime Vietsub",
+     "name": "AnimeWeb.Vip",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    },
+    {
+     "id": "hhhkungfu",
+     "type": "CN Animation",
+     "name": "Hhhkungfu.TV",
+     "extra": [
+      {
+       "name": "search",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://stremio-addon-animeation.onrender.com/manifest.json?1",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.stremio.cinemeta-catalogs-valentinesdaypopular",
+   "version": "1.0.0",
+   "name": "Valentine's Day Movies",
+   "description": "Cinemeta movie / series catalogs",
+   "resources": [
+    "catalog"
+   ],
+   "catalogs": [
+    {
+     "type": "movie",
+     "id": "valentinesdaypopular",
+     "name": "Valentine's Day Movies",
+     "extra": [
+      {
+       "name": "skip"
+      },
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Biography",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Family",
+        "Fantasy",
+        "History",
+        "Horror",
+        "Mystery",
+        "Romance",
+        "Sci-Fi",
+        "Sport",
+        "Thriller",
+        "War",
+        "Western"
+       ],
+       "isRequired": false
+      }
+     ],
+     "genres": [
+      "Action",
+      "Adventure",
+      "Animation",
+      "Biography",
+      "Comedy",
+      "Crime",
+      "Documentary",
+      "Drama",
+      "Family",
+      "Fantasy",
+      "History",
+      "Horror",
+      "Mystery",
+      "Romance",
+      "Sci-Fi",
+      "Sport",
+      "Thriller",
+      "War",
+      "Western"
+     ]
+    }
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "types": [
+    "movie"
+   ],
+   "behaviorHints": {
+    "configurable": true
+   },
+   "config": [
+    {
+     "key": "lang",
+     "title": "Language",
+     "type": "text",
+     "required": false
+    }
    ]
   },
-  "transportUrl": "https://anime-kitsu.strem.fun/manifest.json",
+  "transportUrl": "https://cinemeta-catalogs.strem.io/valentinesdaypopular/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.stremio.cinemeta-catalogs-halloweenpopular",
+   "version": "1.0.0",
+   "name": "Halloween Movies",
+   "description": "Cinemeta movie / series catalogs",
+   "resources": [
+    "catalog"
+   ],
+   "catalogs": [
+    {
+     "type": "movie",
+     "id": "halloweenpopular",
+     "name": "Halloween Movies",
+     "extra": [
+      {
+       "name": "skip"
+      },
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Biography",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Family",
+        "Fantasy",
+        "History",
+        "Horror",
+        "Mystery",
+        "Romance",
+        "Sci-Fi",
+        "Sport",
+        "Thriller",
+        "War",
+        "Western"
+       ],
+       "isRequired": false
+      }
+     ],
+     "genres": [
+      "Action",
+      "Adventure",
+      "Animation",
+      "Biography",
+      "Comedy",
+      "Crime",
+      "Documentary",
+      "Drama",
+      "Family",
+      "Fantasy",
+      "History",
+      "Horror",
+      "Mystery",
+      "Romance",
+      "Sci-Fi",
+      "Sport",
+      "Thriller",
+      "War",
+      "Western"
+     ]
+    }
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "types": [
+    "movie"
+   ],
+   "behaviorHints": {
+    "configurable": true
+   },
+   "config": [
+    {
+     "key": "lang",
+     "title": "Language",
+     "type": "text",
+     "required": false
+    }
+   ]
+  },
+  "transportUrl": "https://cinemeta-catalogs.strem.io/halloweenpopular/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.stremio.pubdomainmovies",
+   "version": "1.0.0",
+   "name": "Public Domain Movies",
+   "contactEmail": null,
+   "description": "Torrents for public domain movies. Includes a collection of more then 500 public domain movies.",
+   "logo": "https://johnserv531.github.io/gh-images/1586344884.jpg",
+   "background": null,
+   "types": [
+    "movie"
+   ],
+   "resources": [
+    "catalog",
+    "stream"
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "catalogs": [
+    {
+     "id": "publicdomainmovies",
+     "type": "movie",
+     "name": null,
+     "extra": [
+      {
+       "name": "skip",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      },
+      {
+       "name": "search",
+       "isRequired": false,
+       "options": [],
+       "optionsLimit": 1
+      }
+     ]
+    }
+   ],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": false,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://caching.stremio.net/publicdomainmovies.now.sh/manifest.json",
+  "flags": {
+   "official": true,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "imdb.ratings.local",
+   "version": "1.0.0",
+   "name": "IMDb Ratings",
+   "contactEmail": null,
+   "description": "Shows IMDb ratings for movies and individual TV episodes with a completely configurable format. Works with anime.",
+   "logo": "https://raw.githubusercontent.com/kgenovz/stremio-ratings-v3/main/logo.png",
+   "background": null,
+   "types": [
+    "movie",
+    "series"
+   ],
+   "resources": [
+    "stream"
+   ],
+   "idPrefixes": [
+    "tt",
+    "kitsu",
+    "tmdb"
+   ],
+   "catalogs": [],
+   "addonCatalogs": [],
+   "behaviorHints": {
+    "adult": false,
+    "p2p": false,
+    "configurable": true,
+    "configurationRequired": false,
+    "epgProvider": false
+   }
+  },
+  "transportUrl": "https://stremio-ratings-v3-production.up.railway.app/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "community.peario",
+   "version": "0.1.0",
+   "name": "Peario",
+   "description": "Watch movies with your all your friends in sync !",
+   "logo": "https://addon.peario.xyz/public/icon.png",
+   "background": "https://addon.peario.xyz/public/background.png",
+   "catalogs": [],
+   "resources": [
+    "stream"
+   ],
+   "types": [
+    "movie",
+    "series"
+   ],
+   "idPrefixes": [
+    "tt"
+   ]
+  },
+  "transportUrl": "https://addon.peario.xyz/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "org.stremio.cinemeta-catalogs-christmaspopular",
+   "version": "1.0.0",
+   "name": "Christmas Movies",
+   "description": "Cinemeta movie / series catalogs",
+   "resources": [
+    "catalog"
+   ],
+   "catalogs": [
+    {
+     "type": "movie",
+     "id": "christmaspopular",
+     "name": "Christmas Movies",
+     "extra": [
+      {
+       "name": "skip"
+      },
+      {
+       "name": "genre",
+       "options": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Biography",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Family",
+        "Fantasy",
+        "History",
+        "Horror",
+        "Mystery",
+        "Romance",
+        "Sci-Fi",
+        "Sport",
+        "Thriller",
+        "War",
+        "Western"
+       ],
+       "isRequired": false
+      }
+     ],
+     "genres": [
+      "Action",
+      "Adventure",
+      "Animation",
+      "Biography",
+      "Comedy",
+      "Crime",
+      "Documentary",
+      "Drama",
+      "Family",
+      "Fantasy",
+      "History",
+      "Horror",
+      "Mystery",
+      "Romance",
+      "Sci-Fi",
+      "Sport",
+      "Thriller",
+      "War",
+      "Western"
+     ]
+    }
+   ],
+   "idPrefixes": [
+    "tt"
+   ],
+   "types": [
+    "movie"
+   ],
+   "behaviorHints": {
+    "configurable": true
+   },
+   "config": [
+    {
+     "key": "lang",
+     "title": "Language",
+     "type": "text",
+     "required": false
+    }
+   ]
+  },
+  "transportUrl": "https://cinemeta-catalogs.strem.io/christmaspopular/manifest.json",
+  "flags": {
+   "official": false,
+   "protected": false
+  }
+ },
+ {
+  "manifest": {
+   "id": "pw.ers.rottentomatoes",
+   "version": "1.0.7",
+   "name": "Rotten Tomatoes",
+   "description": "Certified Fresh Movies to Stream at Home and Best TV Shows.",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/4/45/Rotten_Tomatoes_alternative_logo.svg",
+   "background": "https://www.rottentomatoes.com/assets/pizza-pie/head-assets/images/RT_TwitterCard_2018.jpg",
+   "config": [
+    {
+     "key": "rpdb_key",
+     "type": "text",
+     "title": "RPDB API Key"
+    }
+   ],
+   "behaviorHints": {
+    "configurable": true
+   },
+   "catalogs": [
+    {
+     "name": "RT: Certified Fresh",
+     "type": "movie",
+     "id": "rtfresh_movie",
+     "extra": [
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Anime",
+        "Biography",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Fantasy",
+        "LGBTQ+",
+        "History",
+        "Horror",
+        "Kids & Family",
+        "Mystery & Thriller",
+        "Romance",
+        "Sci-Fi",
+        "War",
+        "Western"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RT: Fresh TV Shows",
+     "type": "series",
+     "id": "rtfresh_series",
+     "extra": [
+      {
+       "name": "genre",
+       "isRequired": false,
+       "options": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Anime",
+        "Biography",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Fantasy",
+        "LGBTQ+",
+        "History",
+        "Horror",
+        "Kids & Family",
+        "Mystery & Thriller",
+        "Romance",
+        "Sci-Fi",
+        "War",
+        "Western"
+       ]
+      }
+     ]
+    }
+   ],
+   "resources": [
+    "catalog"
+   ],
+   "types": [
+    "movie",
+    "series"
+   ],
+   "idPrefixes": [
+    "tt"
+   ]
+  },
+  "transportUrl": "https://7a82163c306e-rottentomatoes.baby-beamup.club/manifest.json",
   "flags": {
    "official": false,
    "protected": false

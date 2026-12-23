@@ -4,5 +4,6 @@
 set -e
 cd "$(dirname "$0")"
 VERSION=$(node -p "require('./package.json').version")
-gh release create "v$VERSION" "dist/Ikili-$VERSION-arm64.zip" "dist/Ikili-$VERSION.dmg" \
+WIN="dist/Ikili-$VERSION-win-x64.exe"; [ -f "$WIN" ] || WIN=""
+gh release create "v$VERSION" "dist/Ikili-$VERSION-arm64.zip" "dist/Ikili-$VERSION.dmg" $WIN \
     -R ersincebi/stremio-web --target development --title "Ikili $VERSION" --notes "${1:-Ikili $VERSION}"

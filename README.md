@@ -12,6 +12,10 @@
 
 Yeni sürüm çıkınca uygulama kendisi haber verir (Yardım → Güncellemeleri denetle… ile de bakılır). "Güncelle"ye basmadan hiçbir şey kurulmaz; basınca indirir, kendini yeniler ve yeniden açılır. Uygulamanın Uygulamalar klasöründe olması gerekir.
 
+### Windows
+
+[Releases](https://github.com/ersincebi/stremio-web/releases/latest) sayfasından `Ikili-….-win-x64.exe` dosyasını indirip çalıştır; kurulum tek adım. Windows "bilinmeyen yayıncı" derse: Ek bilgi → Yine de çalıştır (uygulamanın sertifikası yok). Windows sürümünde otomatik güncelleme yok; yeni sürümü aynı sayfadan indir.
+
 ## Birlikte izleme
 
 1. Sağ alttan "Birlikte izle" → "Oda kur", kodu karşı tarafa gönder.
@@ -28,7 +32,7 @@ Node 22+ ve pnpm 11+ gerekir.
     desktop/ui.sh
     cd desktop && npm install && npm start
 
-DMG için (Mac'te): `desktop/package-mac.sh`. Yeni sürümü yayınlamak için `desktop/package.json` içindeki sürümü artır, `desktop/ui.sh` ve `desktop/package-mac.sh` çalıştır, sonra `desktop/release.sh`; açık olan uygulamalar güncellemeyi önerir.
+DMG için (Mac'te): `desktop/package-mac.sh`. Windows kurulum dosyası için: `desktop/package-win.sh` (Mac'te de çalışır). Yeni sürümü yayınlamak için `desktop/package.json` içindeki sürümü artır, `desktop/ui.sh` ve `desktop/package-mac.sh` çalıştır, sonra `desktop/release.sh`; açık olan uygulamalar güncellemeyi önerir.
 
 ## Kod
 

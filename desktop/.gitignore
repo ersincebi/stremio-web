@@ -2,3 +2,4 @@ node_modules
 resources/ui
 dist
 stage
+stage-win

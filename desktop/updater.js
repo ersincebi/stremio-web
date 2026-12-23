@@ -117,6 +117,10 @@ const install = async (release, { destination }) => {
 // manual: the person asked, so say so when nothing is new or the check fails
 const check = async (manual = false) => {
     if (busy) return;
+    if (process.platform !== 'darwin') {
+        if (manual) await ask({ type: 'info', message: 'Windows sürümünde otomatik güncelleme yok', detail: 'Yeni sürümü GitHub sürümler sayfasından indir.' });
+        return;
+    }
     busy = true;
     let accepted = false; // a failed install is always reported, a failed background check is not
     try {
@@ -157,7 +161,7 @@ const check = async (manual = false) => {
 
 const start = (windowGetter) => {
     getWindow = windowGetter;
-    if (!app.isPackaged) return;
+    if (!app.isPackaged || process.platform !== 'darwin') return;
     setTimeout(() => check(false), 15000);
     setInterval(() => check(false), EVERY).unref();
 };

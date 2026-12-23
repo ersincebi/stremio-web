@@ -34,14 +34,15 @@ const usePartyVideo = (video, { type, id, videoId, stream, title }) => {
         const port = {
             info,
             read: () => {
-                const { state, containerRef } = videoRef.current;
+                const { state, containerRef, clock } = videoRef.current;
+                const clockTime = clock.getSnapshot().time;
                 const element = containerRef.current?.querySelector('video');
-                const live = element && state.time !== null && Number.isFinite(element.currentTime);
+                const live = element && clockTime !== null && Number.isFinite(element.currentTime);
                 return {
                     loaded: state.loaded === true,
                     buffering: state.buffering === true || Boolean(element?.seeking),
                     paused: state.paused,
-                    time: live ? element.currentTime * 1000 : state.time,
+                    time: live ? element.currentTime * 1000 : clockTime,
                     duration: state.duration,
                     speed: state.playbackSpeed,
                 };
@@ -62,7 +63,7 @@ const usePartyVideo = (video, { type, id, videoId, stream, title }) => {
         party.engine?.player ? party.engine.userSeek(value) : videoRef.current.setTime(value);
     }, []);
 
-    return { ...video, setPaused, setTime };
+    return React.useMemo(() => ({ ...video, setPaused, setTime }), [video, setPaused, setTime]);
 };
 
 module.exports = usePartyVideo;

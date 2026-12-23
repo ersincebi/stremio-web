@@ -85,8 +85,12 @@ const MetaItem = React.memo(({ className, type, name, caption, poster, posterSha
         }
 
         event.preventDefault();
-        menuLabel.click();
-    }, [hasOptions]);
+        if (actionMenu) {
+            menuLabel.dispatchEvent(new CustomEvent('actionmenu:open-at', { detail: { x: event.clientX, y: event.clientY } }));
+        } else {
+            menuLabel.click();
+        }
+    }, [hasOptions, actionMenu]);
     return (
         <div {...hoverProps} className={classnames(className, styles['meta-item-container'], styles['poster-shape-poster'], styles[`poster-shape-${artwork.shape}`], { 'active': menuOpen, 'hovered': isHovered, [styles['dimmed']]: dimmed })}>
             <Button title={name} href={href} {...filterInvalidDOMProps(props)} className={styles['meta-item-link']} onClick={metaItemOnClick} onContextMenu={onContextMenu}>

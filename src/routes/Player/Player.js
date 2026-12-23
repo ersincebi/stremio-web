@@ -117,6 +117,7 @@ const Player = () => {
     const [skipIntroOutroType, setSkipIntroOutroType] = React.useState('intro');
     const setImmersedDebounced = React.useCallback(debounce(setImmersed, 3000), []);
     const barPressed = React.useRef(false);
+    const lastMousePosition = React.useRef(null);
     const [fullscreen, , , toggleFullscreen, , setVideoElement] = useFullscreen();
     React.useEffect(() => {
         const el = video.containerRef.current?.querySelector('video');
@@ -528,7 +529,15 @@ const Player = () => {
         closeSideDrawer();
     }, [subtitlesSheet]);
 
-    const onContainerMouseMove = React.useCallback(() => {
+    const onContainerMouseMove = React.useCallback((event) => {
+        // Chromium sends a mouse move with an unchanged position after the cursor is hidden or the layout shifts.
+        // That would show the controls again and make them blink, so only a real movement counts.
+        const { screenX, screenY } = event.nativeEvent;
+        const last = lastMousePosition.current;
+        if (last !== null && last.x === screenX && last.y === screenY) {
+            return;
+        }
+        lastMousePosition.current = { x: screenX, y: screenY };
         setImmersed(false);
         if (!barPressed.current) {
             setImmersedDebounced(true);
@@ -536,6 +545,7 @@ const Player = () => {
     }, []);
 
     const onContainerMouseLeave = React.useCallback(() => {
+        lastMousePosition.current = null;
         setImmersedDebounced.cancel();
         setImmersed(true);
     }, []);

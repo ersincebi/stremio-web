@@ -1,6 +1,6 @@
 // Copyright (C) 2017-2026 Smart code 203358507
 
-import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import classNames from 'classnames';
 import { getInterfaceRect, getInterfaceScale } from 'stremio/common/interfaceScale';
@@ -8,6 +8,8 @@ import ConfirmButton from 'stremio/components/ConfirmButton';
 import styles from './ActionMenu.less';
 
 const VIEWPORT_PADDING = 8;
+// Sent to the trigger to open the menu at the mouse pointer (a right click) instead of under the trigger.
+const OPEN_AT_EVENT = 'actionmenu:open-at';
 const HIDDEN_MENU_STYLE: React.CSSProperties = { visibility: 'hidden' };
 
 type Option = {
@@ -48,6 +50,7 @@ const ActionMenu = ({ className, title, tabIndex, options, children, onOpen, onC
     const menuRef = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState(false);
     const [position, setPosition] = useState<Position | null>(null);
+    const anchorRef = useRef<{ x: number, y: number } | null>(null);
 
     const openMenu = useCallback(() => {
         setOpen(true);
@@ -55,10 +58,26 @@ const ActionMenu = ({ className, title, tabIndex, options, children, onOpen, onC
     }, [onOpen]);
 
     const closeMenu = useCallback(() => {
+        anchorRef.current = null;
         setOpen(false);
         setPosition(null);
         onClose?.();
     }, [onClose]);
+
+    useEffect(() => {
+        const trigger = triggerRef.current;
+        if (!trigger) return;
+
+        const onOpenAt = (event: Event) => {
+            const { x, y } = (event as CustomEvent<{ x: number, y: number }>).detail;
+            const scale = getInterfaceScale();
+            anchorRef.current = { x: x / scale, y: y / scale };
+            openMenu();
+        };
+
+        trigger.addEventListener(OPEN_AT_EVENT, onOpenAt);
+        return () => trigger.removeEventListener(OPEN_AT_EVENT, onOpenAt);
+    }, [openMenu]);
 
     const closeMenuAndRestoreFocus = useCallback(() => {
         closeMenu();
@@ -68,7 +87,8 @@ const ActionMenu = ({ className, title, tabIndex, options, children, onOpen, onC
     useLayoutEffect(() => {
         if (!open || !triggerRef.current || !menuRef.current) return;
 
-        const triggerRect = getInterfaceRect(triggerRef.current);
+        const anchor = anchorRef.current;
+        const triggerRect = anchor ? new DOMRect(anchor.x, anchor.y, 0, 0) : getInterfaceRect(triggerRef.current);
         const menuRect = getInterfaceRect(menuRef.current);
         const viewportWidth = window.innerWidth / getInterfaceScale();
         const viewportHeight = window.innerHeight / getInterfaceScale();

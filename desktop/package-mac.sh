@@ -10,5 +10,6 @@ npx --yes @electron/packager@latest stage Ikili --platform=darwin --arch=arm64 -
     --app-bundle-id=local.ikili.app --icon=build/icon.icns --no-prune --no-asar --out=dist
 codesign --force --deep --sign - dist/Ikili-darwin-arm64/Ikili.app
 ln -s /Applications dist/Ikili-darwin-arm64/Applications
+ditto -c -k --keepParent dist/Ikili-darwin-arm64/Ikili.app "dist/Ikili-$VERSION-arm64.zip"
 hdiutil create -volname Ikili -srcfolder dist/Ikili-darwin-arm64 -format UDZO "dist/Ikili-$VERSION.dmg"
 rm -rf stage

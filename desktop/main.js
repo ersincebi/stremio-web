@@ -5,6 +5,7 @@ const { spawn } = require('child_process');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const updater = require('./updater');
 
 if (process.env.IKILI_PROFILE) app.setPath('userData', process.env.IKILI_PROFILE);
 
@@ -132,6 +133,7 @@ if (!app.requestSingleInstanceLock()) {
             { role: 'editMenu' },
             { label: 'View', submenu: [{ role: 'reload' }, { role: 'toggleDevTools' }, { type: 'separator' }, { role: 'togglefullscreen' }] },
             { role: 'windowMenu' },
+            { role: 'help', submenu: [{ label: 'Güncellemeleri denetle…', click: () => updater.check(true) }] },
         ]));
         setupSession();
         try {
@@ -142,5 +144,6 @@ if (!app.requestSingleInstanceLock()) {
         }
         keepServer();
         createWindow();
+        updater.start(() => window);
     });
 }

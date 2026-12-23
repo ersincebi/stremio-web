@@ -4,9 +4,13 @@
 
 ## Kurulum
 
-1. **[Ikili'yi indir](https://github.com/ersincebi/stremio-web/raw/dmg/Ikili-0.2.3.tar.xz)** (Apple çip, macOS 13+).
-2. İnen dosyaya çift tıkla, çıkan Ikili'yi Uygulamalar klasörüne sürükle ve aç.
+1. **[Ikili'yi indir](https://github.com/ersincebi/stremio-web/releases/latest)** (Apple çip, macOS 13+). Sayfadaki `Ikili-….dmg` dosyasını al.
+2. DMG'ye çift tıkla, Ikili'yi Uygulamalar klasörüne sürükle ve aç.
 3. Mac engelleyince: Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç. Bir kere yeter; uygulamanın Apple sertifikası yok.
+
+## Güncelleme
+
+Yeni sürüm çıkınca uygulama kendisi haber verir (Yardım → Güncellemeleri denetle… ile de bakılır). "Güncelle"ye basmadan hiçbir şey kurulmaz; basınca indirir, kendini yeniler ve yeniden açılır. Uygulamanın Uygulamalar klasöründe olması gerekir.
 
 ## Birlikte izleme
 
@@ -24,7 +28,7 @@ Node 22+ ve pnpm 11+ gerekir.
     desktop/ui.sh
     cd desktop && npm install && npm start
 
-DMG için (Mac'te): `desktop/package-mac.sh`
+DMG için (Mac'te): `desktop/package-mac.sh`. Yeni sürümü yayınlamak için `desktop/package.json` içindeki sürümü artır, `desktop/ui.sh` ve `desktop/package-mac.sh` çalıştır, sonra `desktop/release.sh`; açık olan uygulamalar güncellemeyi önerir.
 
 ## Kod
 
@@ -34,6 +38,7 @@ DMG için (Mac'te): `desktop/package-mac.sh`
 | `src/App/WatchPartyPanel` | Panel |
 | `src/App/starterAddons.json` | İlk açılışta kurulan katalog eklentileri |
 | `desktop/main.js` | Masaüstü kabuğu |
+| `desktop/updater.js` | GitHub sürümlerinden güncelleme |
 | `desktop/resources/server/server.js` | Stremio'nun yayın sunucusu, [stremio-shell-ng](https://github.com/Stremio/stremio-shell-ng) deposundan |
 | `tests/watchParty.test.js` | Senkron testleri |
 

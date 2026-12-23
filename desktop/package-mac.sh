@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 rm -rf dist stage && mkdir -p stage
-cp -R main.js package.json package-lock.json resources ../LICENSE.md stage/
+cp -R main.js updater.js package.json package-lock.json resources ../LICENSE.md stage/
 (cd stage && npm ci --omit=dev)
 VERSION=$(node -p "require('./package.json').version")
 npx --yes @electron/packager@latest stage Ikili --platform=darwin --arch=arm64 --electron-version=45.8.2 \
